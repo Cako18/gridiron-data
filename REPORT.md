@@ -12,8 +12,8 @@ Stand: 2026-11-29 · Saison 2026 · Modell trainiert auf 4165 Spielen (2026-11-2
 - Jets über Dolphins – 54 % **[MÜNZWURF]** · KI • 54 %
 - Vikings über Falcons – 75 % **[BANK]** · KI • 75 %
 - Patriots über Chargers – 59 % · KI ▲ 60 %
-- Commanders über Cardinals – 67 % · KI • 67 %
-- Seahawks über 49ers – 52 % **[MÜNZWURF]** · KI ▲ 55 %
+- Commanders über Cardinals – 67 % · KI ▲ 70 %
+- Seahawks über 49ers – 52 % **[MÜNZWURF]** · KI ▲ 56 %
 - Browns über Raiders – 65 % · KI • 65 %
 **2026-11-30**
 - Buccaneers über Panthers – 53 % **[MÜNZWURF]** · KI • 53 %
