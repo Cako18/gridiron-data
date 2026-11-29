@@ -1,33 +1,33 @@
 # Gridiron Wochenreport
 
-Stand: 2026-11-28 · Saison 2026 · Modell trainiert auf 4165 Spielen (2026-11-28)
+Stand: 2026-11-29 · Saison 2026 · Modell trainiert auf 4165 Spielen (2026-11-29)
 
 ## Woche 12 – Picks
 
 **2026-11-29**
 - Bengals über Saints – 84 % **[BANK]** · KI • 84 %
 - Texans über Ravens – 70 % · KI • 70 %
-- Giants über Colts – 59 % · KI ▼ 57 %
+- Giants über Colts – 57 % **[MÜNZWURF]** · KI ▲ 60 %
 - Jaguars über Titans – 91 % **[BANK]** · KI • 91 %
-- Jets über Dolphins – 55 % **[MÜNZWURF]** · KI • 55 %
+- Jets über Dolphins – 54 % **[MÜNZWURF]** · KI • 54 %
 - Vikings über Falcons – 75 % **[BANK]** · KI • 75 %
-- Patriots über Chargers – 59 % · KI ▼ 57 %
+- Patriots über Chargers – 59 % · KI ▲ 60 %
 - Commanders über Cardinals – 67 % · KI • 67 %
-- Seahawks über 49ers – 52 % **[MÜNZWURF]** · KI ▲ 54 %
+- Seahawks über 49ers – 52 % **[MÜNZWURF]** · KI ▲ 55 %
 - Browns über Raiders – 65 % · KI • 65 %
 **2026-11-30**
-- Buccaneers über Panthers – 56 % **[MÜNZWURF]** · KI • 56 %
+- Buccaneers über Panthers – 53 % **[MÜNZWURF]** · KI • 53 %
 
-3 BANK-Picks (gemessen 76,9 %) · 3 Münzwürfe (59,2 %) · 0 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+3 BANK-Picks (gemessen 76,9 %) · 4 Münzwürfe (59,2 %) · 0 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
+- ▼ Broncos: -39 (jetzt 1612)
 - ▲ Steelers: +39 (jetzt 1569)
-- ▼ Broncos: -32 (jetzt 1612)
-- ▲ Giants: +26 (jetzt 1488)
-- ▼ Jaguars: -26 (jetzt 1619)
-- ▼ Vikings: -25 (jetzt 1596)
-- ▲ 49ers: +25 (jetzt 1671)
+- ▲ Bears: +18 (jetzt 1650)
+- ▼ Lions: -18 (jetzt 1609)
+- ▲ Rams: +17 (jetzt 1631)
+- ▼ Packers: -17 (jetzt 1525)
 
 ## Wochenauswertung – Woche 12
 
@@ -51,8 +51,8 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - Bengals: Ø 12.3 Siege · Playoffs 99 % · Division 85 %
 - Broncos: Ø 12.2 Siege · Playoffs 100 % · Division 57 %
 - Chiefs: Ø 12.0 Siege · Playoffs 99 % · Division 43 %
+- Lions: Ø 11.9 Siege · Playoffs 92 % · Division 30 %
 - Jaguars: Ø 11.9 Siege · Playoffs 99 % · Division 97 %
-- Lions: Ø 11.8 Siege · Playoffs 92 % · Division 30 %
 
 ## Vegas-Duell
 
