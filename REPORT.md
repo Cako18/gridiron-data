@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-11-29 · Saison 2026 · Modell trainiert auf 4165 Spielen (2026-11-29)
+Stand: 2026-11-29 · Saison 2026 · Modell trainiert auf 4171 Spielen (2026-11-29)
 
 ## Woche 12 – Picks
 
@@ -39,14 +39,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- Bills: Ø 14.5 Siege · Playoffs 100 % · Division 100 %
+- Bills: Ø 14.6 Siege · Playoffs 100 % · Division 100 %
 - 49ers: Ø 13.4 Siege · Playoffs 99 % · Division 89 %
 - Bengals: Ø 12.5 Siege · Playoffs 100 % · Division 89 %
-- Bears: Ø 12.3 Siege · Playoffs 95 % · Division 45 %
-- Broncos: Ø 12.2 Siege · Playoffs 100 % · Division 57 %
+- Bears: Ø 12.4 Siege · Playoffs 96 % · Division 46 %
+- Broncos: Ø 12.3 Siege · Playoffs 100 % · Division 57 %
 - Jaguars: Ø 12.0 Siege · Playoffs 99 % · Division 97 %
 - Chiefs: Ø 12.0 Siege · Playoffs 99 % · Division 43 %
-- Lions: Ø 11.8 Siege · Playoffs 91 % · Division 29 %
+- Lions: Ø 11.9 Siege · Playoffs 91 % · Division 29 %
 
 ## Vegas-Duell
 
