@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-01 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-01)
+Stand: 2026-12-02 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-02)
 
 ## Woche 13 – Picks
 
@@ -9,7 +9,7 @@ Stand: 2026-12-01 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-0
 **2026-12-06**
 - Lions über Falcons – 74 % **[BANK]**
 - Jaguars über Bears – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Bengals über Browns – 75 % **[BANK]**
+- Bengals über Browns – 76 % **[BANK]**
 - Packers über Saints – 66 %
 - 49ers über Giants – 69 %
 - Buccaneers über Chargers – 72 % **[BANK]**
@@ -55,7 +55,7 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 %
 - 49ers: Ø 14.3 Siege · Playoffs 100 % · Division 98 %
 - Bengals: Ø 12.5 Siege · Playoffs 100 % · Division 90 %
-- Bears: Ø 12.4 Siege · Playoffs 97 % · Division 49 %
+- Bears: Ø 12.4 Siege · Playoffs 97 % · Division 50 %
 - Broncos: Ø 12.2 Siege · Playoffs 99 % · Division 59 %
 - Jaguars: Ø 12.0 Siege · Playoffs 99 % · Division 97 %
 - Lions: Ø 11.8 Siege · Playoffs 93 % · Division 29 %
