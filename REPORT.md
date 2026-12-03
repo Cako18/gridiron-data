@@ -5,22 +5,22 @@ Stand: 2026-12-03 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-0
 ## Woche 13 – Picks
 
 **2026-12-03**
-- Rams über Chiefs – 60 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
+- Rams über Chiefs – 60 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 60 %
 **2026-12-06**
-- Lions über Falcons – 71 % **[BANK]**
-- Jaguars über Bears – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Bengals über Browns – 77 % **[BANK]**
-- Packers über Saints – 67 %
-- 49ers über Giants – 76 % **[BANK]**
-- Buccaneers über Chargers – 64 %
-- Commanders über Titans – 68 %
-- Eagles über Cardinals – 61 %
-- Broncos über Dolphins – 91 % **[BANK]**
-- Vikings über Panthers – 69 %
-- Bills über Patriots – 69 %
-- Texans über Steelers – 54 % **[MÜNZWURF]**
+- Lions über Falcons – 71 % **[BANK]** · KI • 71 %
+- Jaguars über Bears – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 53 %
+- Bengals über Browns – 77 % **[BANK]** · KI ▲ 80 %
+- Packers über Saints – 67 % · KI ▲ 70 %
+- 49ers über Giants – 76 % **[BANK]** · KI ▼ 74 %
+- Buccaneers über Chargers – 64 % · KI ▲ 68 %
+- Commanders über Titans – 68 % · KI • 68 %
+- Eagles über Cardinals – 61 % · KI ▲ 61 %
+- Broncos über Dolphins – 91 % **[BANK]** · KI ▲ 92 %
+- Vikings über Panthers – 69 % · KI • 69 %
+- Bills über Patriots – 69 % · KI ▲ 71 %
+- Texans über Steelers – 54 % **[MÜNZWURF]** · KI • 54 %
 **2026-12-07**
-- Seahawks über Cowboys – 65 %
+- Seahawks über Cowboys – 65 % · KI • 65 %
 
 4 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
