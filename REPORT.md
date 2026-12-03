@@ -1,28 +1,28 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-02 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-02)
+Stand: 2026-12-03 · Saison 2026 · Modell trainiert auf 4176 Spielen (2026-12-03)
 
 ## Woche 13 – Picks
 
 **2026-12-03**
-- Rams über Chiefs – 56 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
+- Rams über Chiefs – 60 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
 **2026-12-06**
-- Lions über Falcons – 74 % **[BANK]**
+- Lions über Falcons – 71 % **[BANK]**
 - Jaguars über Bears – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Bengals über Browns – 76 % **[BANK]**
-- Packers über Saints – 66 %
-- 49ers über Giants – 69 %
-- Buccaneers über Chargers – 72 % **[BANK]**
-- Commanders über Titans – 70 %
-- Eagles über Cardinals – 69 %
+- Bengals über Browns – 77 % **[BANK]**
+- Packers über Saints – 67 %
+- 49ers über Giants – 76 % **[BANK]**
+- Buccaneers über Chargers – 64 %
+- Commanders über Titans – 68 %
+- Eagles über Cardinals – 61 %
 - Broncos über Dolphins – 91 % **[BANK]**
-- Vikings über Panthers – 67 %
-- Bills über Patriots – 71 % **[BANK]**
-- Texans über Steelers – 53 % **[MÜNZWURF]**
+- Vikings über Panthers – 69 %
+- Bills über Patriots – 69 %
+- Texans über Steelers – 54 % **[MÜNZWURF]**
 **2026-12-07**
-- Seahawks über Cowboys – 67 %
+- Seahawks über Cowboys – 65 %
 
-5 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+4 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
@@ -52,14 +52,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 %
-- 49ers: Ø 14.3 Siege · Playoffs 100 % · Division 98 %
-- Bengals: Ø 12.5 Siege · Playoffs 100 % · Division 90 %
-- Bears: Ø 12.4 Siege · Playoffs 97 % · Division 50 %
-- Broncos: Ø 12.2 Siege · Playoffs 99 % · Division 59 %
-- Jaguars: Ø 12.0 Siege · Playoffs 99 % · Division 97 %
-- Lions: Ø 11.8 Siege · Playoffs 93 % · Division 29 %
-- Chiefs: Ø 11.8 Siege · Playoffs 99 % · Division 41 %
+- 49ers: Ø 14.6 Siege · Playoffs 100 % · Division 99 %
+- Bills: Ø 14.3 Siege · Playoffs 100 % · Division 100 %
+- Bears: Ø 12.5 Siege · Playoffs 97 % · Division 51 %
+- Bengals: Ø 12.5 Siege · Playoffs 100 % · Division 91 %
+- Broncos: Ø 12.1 Siege · Playoffs 99 % · Division 68 %
+- Jaguars: Ø 12.1 Siege · Playoffs 99 % · Division 97 %
+- Lions: Ø 11.8 Siege · Playoffs 93 % · Division 27 %
+- Vikings: Ø 11.6 Siege · Playoffs 90 % · Division 22 %
 
 ## Vegas-Duell
 
