@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-02",
+ "stand": "2026-12-03",
  "fenster": [
   2016,
   2025
@@ -13,87 +13,87 @@
  ],
  "basis": {
   "logloss": 0.6214,
-  "treffer": 65.0
+  "treffer": 64.9
  },
  "merkmale": [
   {
    "merkmal": "elo_diff",
    "rolle": "aktiv",
-   "diff": 0.00244,
-   "lo": -0.00082,
-   "hi": 0.00569,
+   "diff": 0.00247,
+   "lo": -0.0008,
+   "hi": 0.00571,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "qb_diff",
    "rolle": "aktiv",
-   "diff": 0.00351,
-   "lo": 0.00066,
-   "hi": 0.00635,
+   "diff": 0.00346,
+   "lo": 0.0008,
+   "hi": 0.00607,
    "urteil": "so lassen (belegt)"
   },
   {
    "merkmal": "off_diff",
    "rolle": "aus",
-   "diff": 0.00016,
-   "lo": -0.0006,
-   "hi": 0.00091,
+   "diff": 0.00013,
+   "lo": -0.00051,
+   "hi": 0.00078,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "def_diff",
    "rolle": "aus",
-   "diff": 0.00031,
-   "lo": 9e-05,
-   "hi": 0.00054,
+   "diff": 0.00027,
+   "lo": 6e-05,
+   "hi": 0.00049,
    "urteil": "so lassen (belegt)"
   },
   {
    "merkmal": "cpoe_diff",
    "rolle": "aus",
-   "diff": -0.00029,
-   "lo": -0.00208,
-   "hi": 0.00141,
+   "diff": -0.00031,
+   "lo": -0.00213,
+   "hi": 0.00144,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "rest_diff",
    "rolle": "aus",
-   "diff": -0.0001,
-   "lo": -0.00122,
-   "hi": 0.00101,
+   "diff": -0.00011,
+   "lo": -0.00123,
+   "hi": 0.001,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "inj_diff",
    "rolle": "aktiv",
-   "diff": 0.00271,
-   "lo": -0.00036,
-   "hi": 0.00572,
+   "diff": 0.00269,
+   "lo": -0.00037,
+   "hi": 0.0057,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "qb_new_diff",
    "rolle": "aus",
-   "diff": -8e-05,
-   "lo": -0.00096,
-   "hi": 0.00084,
+   "diff": 1e-05,
+   "lo": -0.00082,
+   "hi": 0.00088,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "bye_diff",
    "rolle": "aus",
    "diff": -0.00021,
-   "lo": -0.00126,
+   "lo": -0.00127,
    "hi": 0.0009,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "tz_shift_away",
    "rolle": "aus",
-   "diff": -0.00048,
-   "lo": -0.00154,
-   "hi": 0.00059,
+   "diff": -0.00049,
+   "lo": -0.00155,
+   "hi": 0.00058,
    "urteil": "kein Unterschied"
   },
   {
@@ -101,36 +101,36 @@
    "rolle": "aus",
    "diff": 0.00012,
    "lo": -0.00065,
-   "hi": 0.00092,
+   "hi": 0.00093,
    "urteil": "kein Unterschied"
   },
   {
    "merkmal": "mkt_diff",
    "rolle": "aktiv",
-   "diff": 0.00306,
-   "lo": -0.0005,
-   "hi": 0.00679,
+   "diff": 0.00309,
+   "lo": -0.00048,
+   "hi": 0.00681,
    "urteil": "kein Unterschied"
   }
  ],
  "kalibrierung": [
   {
    "band": "50-58 %",
-   "n": 727,
+   "n": 728,
    "gesagt": 53.9,
-   "real": 51.7
+   "real": 51.2
   },
   {
    "band": "58-70 %",
    "n": 963,
-   "gesagt": 63.8,
-   "real": 62.6
+   "gesagt": 63.7,
+   "real": 62.7
   },
   {
    "band": "70+ %",
-   "n": 982,
-   "gesagt": 79.3,
-   "real": 77.3
+   "n": 981,
+   "gesagt": 79.1,
+   "real": 77.1
   }
  ],
  "empfehlungen": [],
