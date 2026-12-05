@@ -1,35 +1,35 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-04 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-04)
+Stand: 2026-12-05 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-05)
 
 ## Woche 13 – Picks
 
 **2026-12-06**
-- Lions über Falcons – 71 % **[BANK]** · KI • 71 %
-- Jaguars über Bears – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 53 %
+- Lions über Falcons – 74 % **[BANK]** · KI • 74 %
+- Bears über Jaguars – 54 % **[MÜNZWURF]** · KI • 54 %
 - Bengals über Browns – 77 % **[BANK]** · KI ▲ 80 %
-- Packers über Saints – 67 % · KI ▲ 70 %
-- 49ers über Giants – 76 % **[BANK]** · KI ▼ 74 %
-- Buccaneers über Chargers – 64 % · KI ▲ 68 %
+- Packers über Saints – 73 % **[BANK]** · KI ▲ 76 %
+- 49ers über Giants – 77 % **[BANK]** · KI ▼ 75 %
+- Buccaneers über Chargers – 72 % **[BANK]** · KI ▲ 75 %
 - Commanders über Titans – 68 % · KI • 68 %
-- Eagles über Cardinals – 61 % · KI ▲ 61 %
-- Broncos über Dolphins – 91 % **[BANK]** · KI ▲ 92 %
-- Vikings über Panthers – 68 % · KI • 68 %
-- Bills über Patriots – 69 % · KI ▲ 71 %
-- Texans über Steelers – 54 % **[MÜNZWURF]** · KI • 54 %
+- Eagles über Cardinals – 68 % · KI ▲ 69 %
+- Broncos über Dolphins – 92 % **[BANK]** · KI ▲ 93 %
+- Vikings über Panthers – 66 % · KI • 66 %
+- Bills über Patriots – 79 % **[BANK]** · KI ▲ 81 %
+- Steelers über Texans – 51 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 51 %
 **2026-12-07**
 - Seahawks über Cowboys – 65 % · KI • 65 %
 
-4 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+7 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
 - ▲ Panthers: +37 (jetzt 1485)
 - ▼ Buccaneers: -37 (jetzt 1440)
-- ▼ Dolphins: -30 (jetzt 1319)
-- ▲ Jets: +29 (jetzt 1371)
 - ▲ Chiefs: +27 (jetzt 1615)
 - ▼ Rams: -27 (jetzt 1604)
+- ▲ Patriots: +21 (jetzt 1556)
+- ▼ Chargers: -21 (jetzt 1350)
 
 ## Wochenauswertung – Woche 13
 
@@ -46,13 +46,13 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 ## Saisonprojektion (10.000 Simulationen)
 
 - 49ers: Ø 14.6 Siege · Playoffs 100 % · Division 100 %
-- Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 %
-- Bengals: Ø 12.5 Siege · Playoffs 100 % · Division 91 %
-- Bears: Ø 12.4 Siege · Playoffs 98 % · Division 50 %
-- Broncos: Ø 12.1 Siege · Playoffs 99 % · Division 52 %
-- Jaguars: Ø 12.1 Siege · Playoffs 99 % · Division 97 %
-- Chiefs: Ø 12.0 Siege · Playoffs 99 % · Division 48 %
-- Lions: Ø 11.8 Siege · Playoffs 95 % · Division 26 %
+- Bills: Ø 14.5 Siege · Playoffs 100 % · Division 100 %
+- Bears: Ø 12.6 Siege · Playoffs 98 % · Division 53 %
+- Bengals: Ø 12.4 Siege · Playoffs 100 % · Division 89 %
+- Broncos: Ø 12.3 Siege · Playoffs 100 % · Division 49 %
+- Chiefs: Ø 12.3 Siege · Playoffs 100 % · Division 51 %
+- Lions: Ø 11.8 Siege · Playoffs 94 % · Division 25 %
+- Jaguars: Ø 11.8 Siege · Playoffs 99 % · Division 96 %
 
 ## Vegas-Duell
 
