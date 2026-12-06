@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-06 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-06)
+Stand: 2026-12-06 · Saison 2026 · Modell trainiert auf 4184 Spielen (2026-12-06)
 
 ## Woche 13 – Picks
 
@@ -9,7 +9,7 @@ Stand: 2026-12-06 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-0
 - Broncos über Dolphins – 92 % **[BANK]** · KI ▲ 93 %
 - Vikings über Panthers – 66 % · KI • 66 %
 - Bills über Patriots – 79 % **[BANK]** · KI ▲ 81 %
-- Steelers über Texans – 51 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 51 %
+- Steelers über Texans – 52 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 52 %
 **2026-12-07**
 - Seahawks über Cowboys – 67 % · KI • 67 %
 
@@ -45,9 +45,9 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - Bears: Ø 13.1 Siege · Playoffs 99 % · Division 62 %
 - Chiefs: Ø 12.4 Siege · Playoffs 100 % · Division 54 %
 - Broncos: Ø 12.2 Siege · Playoffs 99 % · Division 46 %
-- Lions: Ø 12.0 Siege · Playoffs 96 % · Division 22 %
+- Lions: Ø 12.0 Siege · Playoffs 96 % · Division 21 %
 - Vikings: Ø 11.6 Siege · Playoffs 92 % · Division 16 %
-- Bengals: Ø 11.5 Siege · Playoffs 98 % · Division 73 %
+- Bengals: Ø 11.4 Siege · Playoffs 98 % · Division 70 %
 
 ## Vegas-Duell
 
