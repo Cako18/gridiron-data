@@ -1,13 +1,13 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-05 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-05)
+Stand: 2026-12-06 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-06)
 
 ## Woche 13 – Picks
 
 **2026-12-06**
 - Lions über Falcons – 74 % **[BANK]** · KI • 74 %
 - Bears über Jaguars – 54 % **[MÜNZWURF]** · KI • 54 %
-- Bengals über Browns – 77 % **[BANK]** · KI ▲ 80 %
+- Bengals über Browns – 76 % **[BANK]** · KI ▲ 79 %
 - Packers über Saints – 73 % **[BANK]** · KI ▲ 76 %
 - 49ers über Giants – 77 % **[BANK]** · KI ▼ 75 %
 - Buccaneers über Chargers – 72 % **[BANK]** · KI ▲ 75 %
@@ -18,7 +18,7 @@ Stand: 2026-12-05 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-0
 - Bills über Patriots – 79 % **[BANK]** · KI ▲ 81 %
 - Steelers über Texans – 51 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 51 %
 **2026-12-07**
-- Seahawks über Cowboys – 65 % · KI • 65 %
+- Seahawks über Cowboys – 67 % · KI • 67 %
 
 7 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
@@ -28,8 +28,6 @@ Stand: 2026-12-05 · Saison 2026 · Modell trainiert auf 4177 Spielen (2026-12-0
 - ▼ Buccaneers: -37 (jetzt 1440)
 - ▲ Chiefs: +27 (jetzt 1615)
 - ▼ Rams: -27 (jetzt 1604)
-- ▲ Patriots: +21 (jetzt 1556)
-- ▼ Chargers: -21 (jetzt 1350)
 
 ## Wochenauswertung – Woche 13
 
@@ -47,12 +45,12 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 - 49ers: Ø 14.6 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 14.5 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 12.6 Siege · Playoffs 98 % · Division 53 %
-- Bengals: Ø 12.4 Siege · Playoffs 100 % · Division 89 %
+- Bears: Ø 12.6 Siege · Playoffs 98 % · Division 54 %
+- Bengals: Ø 12.4 Siege · Playoffs 100 % · Division 88 %
 - Broncos: Ø 12.3 Siege · Playoffs 100 % · Division 49 %
 - Chiefs: Ø 12.3 Siege · Playoffs 100 % · Division 51 %
-- Lions: Ø 11.8 Siege · Playoffs 94 % · Division 25 %
-- Jaguars: Ø 11.8 Siege · Playoffs 99 % · Division 96 %
+- Jaguars: Ø 11.9 Siege · Playoffs 99 % · Division 97 %
+- Lions: Ø 11.7 Siege · Playoffs 94 % · Division 24 %
 
 ## Vegas-Duell
 
