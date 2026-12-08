@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-08 · Saison 2026 · Modell trainiert auf 4189 Spielen (2026-12-08)
+Stand: 2026-12-08 · Saison 2026 · Modell trainiert auf 4190 Spielen (2026-12-08)
 
 ## Woche 14 – Picks
 
@@ -17,7 +17,7 @@ Stand: 2026-12-08 · Saison 2026 · Modell trainiert auf 4189 Spielen (2026-12-0
 - Eagles über Colts – 58 %
 - Texans über Commanders – 63 %
 - Raiders über Chargers – 69 %
-- Seahawks über Giants – 80 % **[BANK]**
+- Seahawks über Giants – 81 % **[BANK]**
 - 49ers über Rams – 67 %
 - Bills über Packers – 65 %
 **2026-12-14**
