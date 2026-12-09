@@ -1,11 +1,11 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-08 · Saison 2026 · Modell trainiert auf 4190 Spielen (2026-12-08)
+Stand: 2026-12-09 · Saison 2026 · Modell trainiert auf 4190 Spielen (2026-12-09)
 
 ## Woche 14 – Picks
 
 **2026-12-10**
-- Vikings über Patriots – 56 % **[MÜNZWURF]**
+- Vikings über Patriots – 65 %
 **2026-12-13**
 - Ravens über Buccaneers – 58 %
 - Panthers über Saints – 74 % **[BANK]**
@@ -23,7 +23,7 @@ Stand: 2026-12-08 · Saison 2026 · Modell trainiert auf 4190 Spielen (2026-12-0
 **2026-12-14**
 - Jaguars über Steelers – 62 %
 
-5 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+5 BANK-Picks (gemessen 76,9 %) · 0 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
@@ -54,11 +54,11 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 - 49ers: Ø 14.9 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 13.7 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 13.0 Siege · Playoffs 99 % · Division 59 %
-- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 55 %
-- Chiefs: Ø 12.3 Siege · Playoffs 99 % · Division 45 %
-- Lions: Ø 12.0 Siege · Playoffs 95 % · Division 20 %
-- Vikings: Ø 12.0 Siege · Playoffs 95 % · Division 22 %
+- Bears: Ø 13.0 Siege · Playoffs 99 % · Division 57 %
+- Broncos: Ø 12.5 Siege · Playoffs 100 % · Division 55 %
+- Chiefs: Ø 12.4 Siege · Playoffs 100 % · Division 45 %
+- Vikings: Ø 12.1 Siege · Playoffs 96 % · Division 23 %
+- Lions: Ø 12.0 Siege · Playoffs 95 % · Division 19 %
 - Bengals: Ø 11.4 Siege · Playoffs 97 % · Division 61 %
 
 ## Vegas-Duell
