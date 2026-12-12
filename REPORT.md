@@ -1,36 +1,36 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-11 · Saison 2026 · Modell trainiert auf 4191 Spielen (2026-12-11)
+Stand: 2026-12-12 · Saison 2026 · Modell trainiert auf 4191 Spielen (2026-12-12)
 
 ## Woche 14 – Picks
 
 **2026-12-13**
 - Ravens über Buccaneers – 54 % **[MÜNZWURF]**
-- Panthers über Saints – 68 %
-- Bengals über Chiefs – 53 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Browns über Falcons – 63 %
-- Lions über Titans – 88 % **[BANK]**
-- Bears über Dolphins – 89 % **[BANK]**
-- Broncos über Jets – 74 % **[BANK]**
-- Eagles über Colts – 64 %
-- Texans über Commanders – 64 %
-- Raiders über Chargers – 57 % **[MÜNZWURF]**
-- Seahawks über Giants – 79 % **[BANK]**
-- 49ers über Rams – 71 % **[BANK]**
-- Bills über Packers – 61 %
+- Panthers über Saints – 80 % **[BANK]**
+- Bengals über Chiefs – 56 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
+- Browns über Falcons – 68 %
+- Lions über Titans – 87 % **[BANK]**
+- Bears über Dolphins – 88 % **[BANK]**
+- Broncos über Jets – 76 % **[BANK]**
+- Eagles über Colts – 60 %
+- Texans über Commanders – 63 %
+- Raiders über Chargers – 58 % **[MÜNZWURF]**
+- Seahawks über Giants – 77 % **[BANK]**
+- 49ers über Rams – 72 % **[BANK]**
+- Bills über Packers – 65 %
 **2026-12-14**
 - Jaguars über Steelers – 68 %
 
-5 BANK-Picks (gemessen 76,9 %) · 2 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+6 BANK-Picks (gemessen 76,9 %) · 2 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
-- ▼ Bengals: -41 (jetzt 1565)
-- ▲ Browns: +41 (jetzt 1476)
-- ▲ Titans: +31 (jetzt 1308)
-- ▼ Commanders: -31 (jetzt 1444)
-- ▲ Bears: +22 (jetzt 1672)
-- ▼ Jaguars: -22 (jetzt 1601)
+- ▲ Vikings: +20 (jetzt 1627)
+- ▼ Bills: -15 (jetzt 1697)
+- ▼ Panthers: -13 (jetzt 1471)
+- ▼ Cowboys: -13 (jetzt 1441)
+- ▲ Seahawks: +13 (jetzt 1647)
+- ▼ Texans: -11 (jetzt 1535)
 
 ## Wochenauswertung – Woche 14
 
@@ -45,12 +45,12 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 - 49ers: Ø 14.9 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 13.6 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 13.0 Siege · Playoffs 99 % · Division 55 %
-- Broncos: Ø 12.5 Siege · Playoffs 100 % · Division 54 %
-- Chiefs: Ø 12.4 Siege · Playoffs 100 % · Division 46 %
-- Vikings: Ø 12.3 Siege · Playoffs 98 % · Division 25 %
-- Lions: Ø 12.1 Siege · Playoffs 95 % · Division 20 %
-- Bengals: Ø 11.5 Siege · Playoffs 98 % · Division 61 %
+- Bears: Ø 13.0 Siege · Playoffs 99 % · Division 53 %
+- Broncos: Ø 12.6 Siege · Playoffs 100 % · Division 57 %
+- Vikings: Ø 12.5 Siege · Playoffs 98 % · Division 31 %
+- Chiefs: Ø 12.3 Siege · Playoffs 100 % · Division 43 %
+- Lions: Ø 11.9 Siege · Playoffs 94 % · Division 16 %
+- Bengals: Ø 11.7 Siege · Playoffs 99 % · Division 61 %
 
 ## Vegas-Duell
 
