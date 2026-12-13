@@ -1,36 +1,34 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-12 · Saison 2026 · Modell trainiert auf 4191 Spielen (2026-12-12)
+Stand: 2026-12-13 · Saison 2026 · Modell trainiert auf 4191 Spielen (2026-12-13)
 
 ## Woche 14 – Picks
 
 **2026-12-13**
-- Ravens über Buccaneers – 54 % **[MÜNZWURF]**
-- Panthers über Saints – 80 % **[BANK]**
-- Bengals über Chiefs – 56 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Browns über Falcons – 68 %
-- Lions über Titans – 87 % **[BANK]**
-- Bears über Dolphins – 88 % **[BANK]**
-- Broncos über Jets – 76 % **[BANK]**
-- Eagles über Colts – 60 %
-- Texans über Commanders – 63 %
-- Raiders über Chargers – 58 % **[MÜNZWURF]**
-- Seahawks über Giants – 77 % **[BANK]**
-- 49ers über Rams – 72 % **[BANK]**
-- Bills über Packers – 65 %
+- Ravens über Buccaneers – 54 % **[MÜNZWURF]** · KI • 54 %
+- Panthers über Saints – 80 % **[BANK]** · KI ▲ 82 %
+- Bengals über Chiefs – 56 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 56 %
+- Browns über Falcons – 68 % · KI ▲ 71 %
+- Lions über Titans – 87 % **[BANK]** · KI • 87 %
+- Bears über Dolphins – 88 % **[BANK]** · KI • 88 %
+- Broncos über Jets – 76 % **[BANK]** · KI • 76 %
+- Eagles über Colts – 60 % · KI • 60 %
+- Texans über Commanders – 63 % · KI • 63 %
+- Raiders über Chargers – 58 % **[MÜNZWURF]** · KI • 58 %
+- Seahawks über Giants – 77 % **[BANK]** · KI • 77 %
+- 49ers über Rams – 72 % **[BANK]** · KI • 72 %
+- Bills über Packers – 65 % · KI • 65 %
 **2026-12-14**
-- Jaguars über Steelers – 68 %
+- Jaguars über Steelers – 70 % **[BANK]** · KI • 70 %
 
-6 BANK-Picks (gemessen 76,9 %) · 2 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+7 BANK-Picks (gemessen 76,9 %) · 2 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
-- ▲ Vikings: +20 (jetzt 1627)
-- ▼ Bills: -15 (jetzt 1697)
-- ▼ Panthers: -13 (jetzt 1471)
 - ▼ Cowboys: -13 (jetzt 1441)
 - ▲ Seahawks: +13 (jetzt 1647)
-- ▼ Texans: -11 (jetzt 1535)
+- ▼ Patriots: -7 (jetzt 1565)
+- ▲ Vikings: +7 (jetzt 1627)
 
 ## Wochenauswertung – Woche 14
 
@@ -50,7 +48,7 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - Vikings: Ø 12.5 Siege · Playoffs 98 % · Division 31 %
 - Chiefs: Ø 12.3 Siege · Playoffs 100 % · Division 43 %
 - Lions: Ø 11.9 Siege · Playoffs 94 % · Division 16 %
-- Bengals: Ø 11.7 Siege · Playoffs 99 % · Division 61 %
+- Bengals: Ø 11.7 Siege · Playoffs 99 % · Division 66 %
 
 ## Vegas-Duell
 
