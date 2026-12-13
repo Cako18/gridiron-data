@@ -166,12 +166,10 @@ woche,key,art,pick,p,quote,ev,einsatz,locked,p_markt,status
 13,13-PHI-ARI,vergleich,PHI,,1.48,,1.00,2026-12-06T18:52+00:00,,fix
 13,13-SF-NYG,vergleich,SF,,1.28,,1.00,2026-12-06T15:35+00:00,,fix
 13,13-WAS-TEN,vergleich,WAS,,1.47,,1.00,2026-12-06T15:35+00:00,,fix
-14,14-ATL-CLE,schein,CLE,0.6808,1.58,0.0757,2.00,2026-12-12T22:01+00:00,0.6079,offen
-14,14-BUF-GB,schein,BUF,0.6479,1.67,0.0821,2.00,2026-12-13T19:15+00:00,0.5761,offen
+14,14-BUF-GB,schein,BUF,0.6479,1.67,0.0821,2.00,2026-12-13T21:25+00:00,0.5751,offen
 14,14-DEN-NYJ,schein,DEN,0.7562,1.61,0.2175,2.00,2026-12-12T22:01+00:00,0.5965,offen
-14,14-NO-CAR,schein,CAR,0.7963,1.41,0.1228,2.00,2026-12-12T22:01+00:00,0.6824,offen
 14,14-ATL-CLE,vergleich,CLE,,1.58,,1.00,2026-12-12T22:01+00:00,,offen
-14,14-BUF-GB,vergleich,BUF,,1.67,,1.00,2026-12-13T19:15+00:00,,offen
+14,14-BUF-GB,vergleich,BUF,,1.67,,1.00,2026-12-13T21:25+00:00,,offen
 14,14-CHI-MIA,vergleich,CHI,,1.05,,1.00,2026-12-12T22:01+00:00,,offen
 14,14-DEN-NYJ,vergleich,DEN,,1.61,,1.00,2026-12-12T22:01+00:00,,offen
 14,14-HOU-WAS,vergleich,HOU,,1.63,,1.00,2026-12-12T22:01+00:00,,offen
@@ -182,6 +180,6 @@ woche,key,art,pick,p,quote,ev,einsatz,locked,p_markt,status
 14,14-MIN-NE,vergleich,MIN,,1.41,,1.00,2026-12-10T22:31+00:00,,offen
 14,14-NO-CAR,vergleich,CAR,,1.41,,1.00,2026-12-12T22:01+00:00,,offen
 14,14-NYG-SEA,vergleich,SEA,,1.22,,1.00,2026-12-13T19:15+00:00,,fix
-14,14-PIT-JAX,vergleich,JAX,,1.35,,1.00,2026-12-13T19:15+00:00,,offen
+14,14-PIT-JAX,vergleich,JAX,,1.35,,1.00,2026-12-13T21:25+00:00,,offen
 14,14-TB-BAL,vergleich,BAL,,1.74,,1.00,2026-12-12T22:01+00:00,,offen
 14,14-TEN-DET,vergleich,DET,,1.17,,1.00,2026-12-12T22:01+00:00,,offen
