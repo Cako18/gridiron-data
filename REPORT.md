@@ -1,13 +1,13 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-14 · Saison 2026 · Modell trainiert auf 4200 Spielen (2026-12-14)
+Stand: 2026-12-14 · Saison 2026 · Modell trainiert auf 4203 Spielen (2026-12-14)
 
 ## Woche 14 – Picks
 
 **2026-12-13**
 - Bills über Packers – 65 % · KI • 65 %
 **2026-12-14**
-- Jaguars über Steelers – 70 % **[BANK]** · KI • 70 %
+- Jaguars über Steelers – 70 % **[BANK]** · KI ▲ 72 %
 
 1 BANK-Picks (gemessen 76,9 %) · 0 Münzwürfe (59,2 %) · 0 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
@@ -37,9 +37,9 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- 49ers: Ø 15.3 Siege · Playoffs 100 % · Division 100 %
+- 49ers: Ø 15.2 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 13.6 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 13.1 Siege · Playoffs 100 % · Division 55 %
+- Bears: Ø 13.1 Siege · Playoffs 99 % · Division 55 %
 - Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 78 %
 - Vikings: Ø 12.5 Siege · Playoffs 98 % · Division 28 %
 - Lions: Ø 12.1 Siege · Playoffs 96 % · Division 18 %
