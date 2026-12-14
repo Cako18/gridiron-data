@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-14 · Saison 2026 · Modell trainiert auf 4203 Spielen (2026-12-14)
+Stand: 2026-12-14 · Saison 2026 · Modell trainiert auf 4204 Spielen (2026-12-14)
 
 ## Woche 14 – Picks
 
@@ -37,12 +37,12 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 - 49ers: Ø 15.2 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 14.0 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 57 %
-- Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 78 %
+- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 56 %
+- Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 77 %
 - Vikings: Ø 12.5 Siege · Playoffs 99 % · Division 27 %
 - Lions: Ø 12.1 Siege · Playoffs 97 % · Division 17 %
 - Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 76 %
-- Chiefs: Ø 11.8 Siege · Playoffs 99 % · Division 22 %
+- Chiefs: Ø 11.8 Siege · Playoffs 99 % · Division 23 %
 
 ## Vegas-Duell
 
