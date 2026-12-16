@@ -11,7 +11,7 @@ Stand: 2026-12-16 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-1
 - Bills über Bears – 66 %
 **2026-12-20**
 - Bengals über Panthers – 65 %
-- Packers über Dolphins – 90 % **[BANK]**
+- Packers über Dolphins – 92 % **[BANK]**
 - Jaguars über Texans – 59 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
 - Giants über Browns – 55 % **[MÜNZWURF]**
 - Steelers über Ravens – 62 %
@@ -23,9 +23,9 @@ Stand: 2026-12-16 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-1
 - Broncos über Raiders – 80 % **[BANK]**
 - Vikings über Lions – 54 % **[MÜNZWURF]**
 **2026-12-21**
-- Chiefs über Patriots – 70 %
+- Chiefs über Patriots – 77 % **[BANK]**
 
-5 BANK-Picks (gemessen 76,9 %) · 3 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+6 BANK-Picks (gemessen 76,9 %) · 3 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
@@ -54,12 +54,12 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 ## Saisonprojektion (10.000 Simulationen)
 
 - 49ers: Ø 15.2 Siege · Playoffs 100 % · Division 100 %
-- Bills: Ø 14.0 Siege · Playoffs 100 % · Division 100 %
+- Bills: Ø 14.1 Siege · Playoffs 100 % · Division 100 %
 - Bears: Ø 13.2 Siege · Playoffs 100 % · Division 55 %
-- Broncos: Ø 12.7 Siege · Playoffs 100 % · Division 77 %
+- Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 77 %
 - Vikings: Ø 12.5 Siege · Playoffs 99 % · Division 27 %
 - Lions: Ø 12.1 Siege · Playoffs 97 % · Division 17 %
-- Bengals: Ø 12.0 Siege · Playoffs 99 % · Division 83 %
+- Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 83 %
 - Jaguars: Ø 11.8 Siege · Playoffs 100 % · Division 100 %
 
 ## Vegas-Duell
