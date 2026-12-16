@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-15 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-15)
+Stand: 2026-12-16 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-16)
 
 ## Woche 15 – Picks
 
