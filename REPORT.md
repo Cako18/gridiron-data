@@ -5,25 +5,25 @@ Stand: 2026-12-17 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-1
 ## Woche 15 – Picks
 
 **2026-12-17**
-- 49ers über Chargers – 85 % **[BANK]** · KI • 85 %
+- 49ers über Chargers – 84 % **[BANK]** · KI • 84 %
 **2026-12-19**
-- Seahawks über Eagles – 84 % **[BANK]** · KI • 84 %
-- Bills über Bears – 66 % · KI • 66 %
+- Seahawks über Eagles – 82 % **[BANK]** · KI • 82 %
+- Bills über Bears – 64 % · KI • 64 %
 **2026-12-20**
-- Bengals über Panthers – 65 % · KI • 65 %
-- Packers über Dolphins – 92 % **[BANK]** · KI • 92 %
-- Jaguars über Texans – 59 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI ▼ 55 %
-- Giants über Browns – 55 % **[MÜNZWURF]** · KI • 55 %
-- Steelers über Ravens – 62 % · KI • 62 %
-- Buccaneers über Saints – 78 % **[BANK]** · KI • 78 %
+- Bengals über Panthers – 63 % · KI • 63 %
+- Packers über Dolphins – 91 % **[BANK]** · KI • 91 %
+- Jaguars über Texans – 54 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI ▼ 50 %
+- Giants über Browns – 54 % **[MÜNZWURF]** · KI • 54 %
+- Steelers über Ravens – 63 % · KI • 63 %
+- Buccaneers über Saints – 71 % **[BANK]** · KI • 71 %
 - Colts über Titans – 57 % **[MÜNZWURF]** · KI • 57 %
-- Commanders über Falcons – 68 % · KI • 68 %
-- Jets über Cardinals – 52 % **[MÜNZWURF]** · KI • 52 %
-- Rams über Cowboys – 59 % · KI • 59 %
-- Broncos über Raiders – 80 % **[BANK]** · KI • 80 %
-- Vikings über Lions – 54 % **[MÜNZWURF]** · KI • 54 %
+- Commanders über Falcons – 66 % · KI • 66 %
+- Jets über Cardinals – 55 % **[MÜNZWURF]** · KI • 55 %
+- Rams über Cowboys – 62 % · KI • 62 %
+- Broncos über Raiders – 78 % **[BANK]** · KI • 78 %
+- Vikings über Lions – 52 % **[MÜNZWURF]** · KI • 52 %
 **2026-12-21**
-- Chiefs über Patriots – 77 % **[BANK]** · KI • 77 %
+- Chiefs über Patriots – 74 % **[BANK]** · KI • 74 %
 
 6 BANK-Picks (gemessen 76,9 %) · 4 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
@@ -53,14 +53,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- 49ers: Ø 15.2 Siege · Playoffs 100 % · Division 100 %
-- Bills: Ø 14.1 Siege · Playoffs 100 % · Division 100 %
-- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 55 %
-- Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 77 %
+- 49ers: Ø 15.1 Siege · Playoffs 100 % · Division 100 %
+- Bills: Ø 14.0 Siege · Playoffs 100 % · Division 100 %
+- Bears: Ø 13.1 Siege · Playoffs 100 % · Division 53 %
+- Broncos: Ø 12.7 Siege · Playoffs 100 % · Division 74 %
 - Vikings: Ø 12.5 Siege · Playoffs 99 % · Division 27 %
-- Lions: Ø 12.1 Siege · Playoffs 97 % · Division 17 %
-- Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 83 %
-- Jaguars: Ø 11.8 Siege · Playoffs 100 % · Division 100 %
+- Lions: Ø 12.2 Siege · Playoffs 98 % · Division 20 %
+- Bengals: Ø 11.9 Siege · Playoffs 99 % · Division 80 %
+- Chiefs: Ø 11.8 Siege · Playoffs 99 % · Division 26 %
 
 ## Vegas-Duell
 
