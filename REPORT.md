@@ -1,31 +1,31 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-16 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-16)
+Stand: 2026-12-17 · Saison 2026 · Modell trainiert auf 4205 Spielen (2026-12-17)
 
 ## Woche 15 – Picks
 
 **2026-12-17**
-- 49ers über Chargers – 85 % **[BANK]**
+- 49ers über Chargers – 85 % **[BANK]** · KI • 85 %
 **2026-12-19**
-- Seahawks über Eagles – 84 % **[BANK]**
-- Bills über Bears – 66 %
+- Seahawks über Eagles – 84 % **[BANK]** · KI • 84 %
+- Bills über Bears – 66 % · KI • 66 %
 **2026-12-20**
-- Bengals über Panthers – 65 %
-- Packers über Dolphins – 92 % **[BANK]**
-- Jaguars über Texans – 59 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Giants über Browns – 55 % **[MÜNZWURF]**
-- Steelers über Ravens – 62 %
-- Buccaneers über Saints – 78 % **[BANK]**
-- Colts über Titans – 57 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]**
-- Commanders über Falcons – 68 %
-- Jets über Cardinals – 52 % **[MÜNZWURF]**
-- Rams über Cowboys – 59 %
-- Broncos über Raiders – 80 % **[BANK]**
-- Vikings über Lions – 54 % **[MÜNZWURF]**
+- Bengals über Panthers – 65 % · KI • 65 %
+- Packers über Dolphins – 92 % **[BANK]** · KI • 92 %
+- Jaguars über Texans – 59 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI ▼ 55 %
+- Giants über Browns – 55 % **[MÜNZWURF]** · KI • 55 %
+- Steelers über Ravens – 62 % · KI • 62 %
+- Buccaneers über Saints – 78 % **[BANK]** · KI • 78 %
+- Colts über Titans – 57 % **[MÜNZWURF]** · KI • 57 %
+- Commanders über Falcons – 68 % · KI • 68 %
+- Jets über Cardinals – 52 % **[MÜNZWURF]** · KI • 52 %
+- Rams über Cowboys – 59 % · KI • 59 %
+- Broncos über Raiders – 80 % **[BANK]** · KI • 80 %
+- Vikings über Lions – 54 % **[MÜNZWURF]** · KI • 54 %
 **2026-12-21**
-- Chiefs über Patriots – 77 % **[BANK]**
+- Chiefs über Patriots – 77 % **[BANK]** · KI • 77 %
 
-6 BANK-Picks (gemessen 76,9 %) · 3 Münzwürfe (59,2 %) · 2 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+6 BANK-Picks (gemessen 76,9 %) · 4 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
