@@ -823,60 +823,224 @@ def main():
 
 
 
-def simulate_season(sched, teams, model, n_sims=10000):
-    """Monte-Carlo ueber die Restsaison: erwartete Siege, Playoff- und Division-Chancen."""
+KONFERENZEN = {"AFC": ["AFC_East", "AFC_North", "AFC_South", "AFC_West"],
+               "NFC": ["NFC_East", "NFC_North", "NFC_South", "NFC_West"]}
+
+
+def _p_markt_sched(g):
+    """Entvigte Heimchance aus den Dezimalquoten eines Spielplan-Eintrags, sonst None."""
+    mh, ma = g.get("mh"), g.get("ma")
+    if not mh or not ma or mh <= 1 or ma <= 1:
+        return None
+    return (1 / mh) / ((1 / mh) + (1 / ma))
+
+
+def simulate_season(sched, teams, model, n_sims=10000, seed=7):
+    """Monte-Carlo ueber Restsaison UND Playoffs.
+
+    Offene Spiele mit Quote laufen mit der Marktchance (die Prognose der Seite),
+    Spiele ohne Quote und jedes denkbare Playoff-Duell mit unserem Modell. Der
+    Super Bowl ist neutral, alle anderen Playoff-Spiele hat das besser gesetzte
+    Team daheim. Nach der Wildcard-Runde wird neu gesetzt: Platz 1 spielt gegen
+    das schlechteste verbliebene Team.
+
+    Gleichstand in der Tabelle: direkter Vergleich unter den punktgleichen Teams,
+    dann Divisions- bzw. Conference-Bilanz, dann Zufall. Die NFL hat danach noch
+    gemeinsame Gegner, Strength of Victory usw. - das fehlt hier bewusst; es
+    entscheidet selten und kaum je zwischen Titelkandidaten.
+
+    Sobald nflverse echte Playoff-Spiele fuehrt (Wochen 19-22), gelten deren
+    Paarungen und Ergebnisse; die Setzliste wird dann aus der Wildcard-Paarung
+    abgeleitet, damit sie zur echten passt.
+    """
     codes = sorted(teams.keys())
     idx = {t: i for i, t in enumerate(codes)}
-    base = np.zeros(len(codes))
-    upcoming = []
+    T = len(codes)
+    div_of = np.full(T, -1); conf_of = np.full(T, -1)
+    for k, (div, ts) in enumerate(DIVISIONS.items()):
+        for t in ts:
+            if t in idx:
+                div_of[idx[t]] = k
+                conf_of[idx[t]] = 0 if div.startswith("AFC") else 1
+    gleiche_div = (div_of[:, None] == div_of[None, :]) & (div_of[:, None] >= 0)
+    gleiche_conf = (conf_of[:, None] == conf_of[None, :]) & (conf_of[:, None] >= 0)
+    np.fill_diagonal(gleiche_div, False); np.fill_diagonal(gleiche_conf, False)
+
+    # ---- Hauptrunde: alles in halben Siegen (x2), damit Unentschieden ganzzahlig bleiben
+    base = np.zeros(T); base_div = np.zeros(T); base_conf = np.zeros(T)
+    h2h_w = np.zeros((T, T), dtype=np.int16); h2h_g = np.zeros((T, T), dtype=np.int16)
+    n_div = np.zeros(T); n_conf = np.zeros(T)
+    offen = []
+    playoff_spiele = {}
     for g in sched:
         if g["h"] not in idx or g["a"] not in idx:
             continue
+        hi, ai = idx[g["h"]], idx[g["a"]]
         if g["w"] > LETZTE_SAISONWOCHE:
-            continue                    # Playoff-Siege zaehlen nicht zur Bilanz
-        if g["hs"] is not None:
-            if g["hs"] > g["as"]:
-                base[idx[g["h"]]] += 1
-            elif g["hs"] < g["as"]:
-                base[idx[g["a"]]] += 1
+            if g["hs"] is not None:
+                wert = 1.0 if g["hs"] > g["as"] else 0.0
             else:
-                base[idx[g["h"]]] += 0.5; base[idx[g["a"]]] += 0.5
+                wert = _p_markt_sched(g)
+                if wert is None:
+                    wert = predict_game(g, teams, model)
+            if wert is not None:
+                playoff_spiele.setdefault(g["w"], {})[(hi, ai)] = wert
+            continue
+        h2h_g[hi, ai] += 2; h2h_g[ai, hi] += 2
+        if gleiche_div[hi, ai]:
+            n_div[hi] += 1; n_div[ai] += 1
+        if gleiche_conf[hi, ai]:
+            n_conf[hi] += 1; n_conf[ai] += 1
+        if g["hs"] is not None:
+            ph = 1.0 if g["hs"] > g["as"] else 0.0 if g["hs"] < g["as"] else 0.5
+            base[hi] += ph; base[ai] += 1 - ph
+            h2h_w[hi, ai] += int(2 * ph); h2h_w[ai, hi] += int(2 * (1 - ph))
+            if gleiche_div[hi, ai]:
+                base_div[hi] += ph; base_div[ai] += 1 - ph
+            if gleiche_conf[hi, ai]:
+                base_conf[hi] += ph; base_conf[ai] += 1 - ph
         else:
-            p = predict_game(g, teams, model)
+            p = _p_markt_sched(g)
+            if p is None:
+                p = predict_game(g, teams, model)
             if p is not None:
-                upcoming.append((idx[g["h"]], idx[g["a"]], p))
-    rng = np.random.default_rng(7)
-    wins = np.tile(base, (n_sims, 1))
-    if upcoming:
-        hs = np.array([u[0] for u in upcoming]); as_ = np.array([u[1] for u in upcoming])
-        ps = np.array([u[2] for u in upcoming])
-        draws = rng.random((n_sims, len(upcoming))) < ps
-        for j in range(len(upcoming)):
-            wins[:, hs[j]] += draws[:, j]
-            wins[:, as_[j]] += ~draws[:, j]
-    noisy = wins + rng.random(wins.shape) * 0.01   # zufaellige Tiebreaks
-    div_win = np.zeros((n_sims, len(codes)), dtype=bool)
+                offen.append((hi, ai, p))
+    rng = np.random.default_rng(seed)
+    n = n_sims
+    wins = np.tile(base, (n, 1)); dwins = np.tile(base_div, (n, 1)); cwins = np.tile(base_conf, (n, 1))
+    h2h = np.tile(h2h_w, (n, 1, 1))
+    rows = np.arange(n)
+    if offen:
+        draws = rng.random((n, len(offen))) < np.array([o[2] for o in offen])
+        for j, (hi, ai, _) in enumerate(offen):
+            d = draws[:, j]
+            wins[:, hi] += d; wins[:, ai] += ~d
+            if gleiche_div[hi, ai]:
+                dwins[:, hi] += d; dwins[:, ai] += ~d
+            if gleiche_conf[hi, ai]:
+                cwins[:, hi] += d; cwins[:, ai] += ~d
+            h2h[:, hi, ai] += 2 * d; h2h[:, ai, hi] += 2 * (~d)
+
+    def schluessel(gruppe, quote):
+        """Siege, dann direkter Vergleich unter Punktgleichen der Gruppe, dann quote, dann Zufall."""
+        gleich = (wins[:, :, None] == wins[:, None, :]) & gruppe[None, :, :]
+        num = (h2h * gleich).sum(axis=2); den = (h2h_g[None, :, :] * gleich).sum(axis=2)
+        direkt = np.where(den > 0, num / np.maximum(den, 1), 0.5)
+        return wins + 0.01 * direkt + 0.0001 * quote + 1e-7 * rng.random(wins.shape)
+
+    k_div = schluessel(gleiche_div, dwins / np.maximum(n_div, 1))
+    k_conf = schluessel(gleiche_conf, cwins / np.maximum(n_conf, 1))
+    div_win = np.zeros((n, T), dtype=bool)
     for div, ts in DIVISIONS.items():
         cols = [idx[t] for t in ts if t in idx]
-        best = np.argmax(noisy[:, cols], axis=1)
+        best = np.argmax(k_div[:, cols], axis=1)
         for k, c in enumerate(cols):
             div_win[best == k, c] = True
-    playoff = div_win.copy()
-    for conf in [["AFC_East", "AFC_North", "AFC_South", "AFC_West"],
-                 ["NFC_East", "NFC_North", "NFC_South", "NFC_West"]]:
-        cols = [idx[t] for d in conf for t in DIVISIONS[d] if t in idx]
-        cw = noisy[:, cols].copy()
-        cw[div_win[:, cols]] = -1                   # Division-Sieger raus
-        order = np.argsort(-cw, axis=1)[:, :3]      # Top-3-Wildcards
-        rows = np.arange(n_sims)[:, None]
-        wc = np.zeros_like(cw, dtype=bool)
-        wc[rows, order] = True
-        for k, c in enumerate(cols):
-            playoff[:, c] |= wc[:, k]
-    return {t: {"w": round(float(wins[:, idx[t]].mean()), 1),
-                "po": round(100 * float(playoff[:, idx[t]].mean())),
-                "dv": round(100 * float(div_win[:, idx[t]].mean()))}
-            for t in codes}
+
+    # ---- Setzliste je Conference: (n, 7) Teamindizes, Spalte 0 = Platz 1
+    setz = {}
+    for ci, (cname, divs) in enumerate(KONFERENZEN.items()):
+        cols = np.array([idx[t] for d in divs for t in DIVISIONS[d] if t in idx])
+        kc = k_conf[:, cols]
+        sieger = np.where(div_win[:, cols], kc, -1e9)
+        rest = np.where(div_win[:, cols], -1e9, kc)
+        top4 = cols[np.argsort(-sieger, axis=1)[:, :4]]
+        wc3 = cols[np.argsort(-rest, axis=1)[:, :3]]
+        setz[ci] = np.concatenate([top4, wc3], axis=1)
+        # echte Wildcard-Paarungen vorhanden? Dann Setzliste daraus ableiten
+        echt = [(h, a) for (h, a) in playoff_spiele.get(19, {}) if conf_of[h] == ci]
+        if len(echt) == 3:
+            heim = sorted([h for h, _ in echt], key=lambda t: -k_conf[0, t])
+            gast = {h: a for h, a in echt}
+            drin = set(heim) | set(gast.values())
+            erster = max((int(c) for c in setz[ci][0] if int(c) not in drin),
+                         key=lambda t: k_conf[0, t], default=int(setz[ci][0][0]))
+            fest = [erster] + heim + [gast[heim[2]], gast[heim[1]], gast[heim[0]]]
+            setz[ci] = np.tile(np.array(fest), (n, 1))
+
+    # ---- Wahrscheinlichkeiten fuer jedes denkbare Duell (Modell)
+    P = np.full((T, T), 0.5); N = np.full((T, T), 0.5)
+    for i, hi in enumerate(codes):
+        for j, aj in enumerate(codes):
+            if i == j:
+                continue
+            p = predict_game({"h": hi, "a": aj, "hr": 7, "ar": 7, "t": "", "n": 0}, teams, model)
+            if p is not None:
+                P[i, j] = p
+            if i < j:
+                q = predict_game({"h": hi, "a": aj, "hr": 7, "ar": 7, "t": "", "n": 1}, teams, model)
+                if q is not None:
+                    N[i, j], N[j, i] = q, 1 - q
+
+    def spiel(woche, h, a, neutral=False):
+        p = (N if neutral else P)[h, a].copy()
+        for (gh, ga), wert in playoff_spiele.get(woche, {}).items():
+            p[(h == gh) & (a == ga)] = wert
+            p[(h == ga) & (a == gh)] = 1 - wert
+        return rng.random(len(h)) < p
+
+    runde2 = np.zeros((n, T), dtype=bool); cf = np.zeros((n, T), dtype=bool)
+    im_sb = np.zeros((n, T), dtype=bool); titel = np.zeros((n, T), dtype=bool)
+    playoff = np.zeros((n, T), dtype=bool); bye = np.zeros((n, T), dtype=bool)
+    meister = {}
+    platz_zahl = np.zeros((T, 8))
+    for ci, S in setz.items():
+        for k in range(7):
+            platz_zahl[:, k + 1] += np.bincount(S[:, k], minlength=T)
+        playoff[rows[:, None], S] = True
+        bye[rows, S[:, 0]] = True
+        nummer = np.tile(np.arange(1, 8), (n, 1))
+        # Wildcard: 2-7, 3-6, 4-5
+        weiter_t, weiter_n = [S[:, 0]], [nummer[:, 0]]
+        for o, u in [(1, 6), (2, 5), (3, 4)]:
+            heim_gew = spiel(19, S[:, o], S[:, u])
+            weiter_t.append(np.where(heim_gew, S[:, o], S[:, u]))
+            weiter_n.append(np.where(heim_gew, o + 1, u + 1))
+        Tm = np.stack(weiter_t, axis=1); Nm = np.stack(weiter_n, axis=1)
+        o = np.argsort(Nm, axis=1); Tm = np.take_along_axis(Tm, o, 1); Nm = np.take_along_axis(Nm, o, 1)
+        # Stehen echte Paarungen einer Runde fest, gelten sie - auch wenn unsere
+        # Setzliste (vereinfachte Tiebreaker) einmal anders aussaehe.
+        platz = {int(t): k + 1 for k, t in enumerate(S[0])}
+        echt = lambda w: [(h, a) for (h, a) in playoff_spiele.get(w, {}) if conf_of[h] == ci]
+        voll = lambda t: np.full(n, t)
+        e20 = echt(20)
+        if len(e20) == 2:
+            (h1, a1), (h2, a2) = e20
+            Tm = np.tile(np.array([h1, h2, a2, a1]), (n, 1))
+            Nm = np.tile(np.array([platz.get(t, 8) for t in (h1, h2, a2, a1)]), (n, 1))
+        runde2[rows[:, None], Tm] = True
+        # Divisional: bester gegen schlechtesten, die mittleren gegeneinander
+        g1 = spiel(20, Tm[:, 0], Tm[:, 3]); g2 = spiel(20, Tm[:, 1], Tm[:, 2])
+        f1t = np.where(g1, Tm[:, 0], Tm[:, 3]); f1n = np.where(g1, Nm[:, 0], Nm[:, 3])
+        f2t = np.where(g2, Tm[:, 1], Tm[:, 2]); f2n = np.where(g2, Nm[:, 1], Nm[:, 2])
+        # Conference-Finale: besser gesetztes Team daheim
+        heim = np.where(f1n < f2n, f1t, f2t); gast = np.where(f1n < f2n, f2t, f1t)
+        e21 = echt(21)
+        if len(e21) == 1:
+            heim, gast = voll(e21[0][0]), voll(e21[0][1])
+        cf[rows, heim] = True; cf[rows, gast] = True
+        gc = spiel(21, heim, gast)
+        meister[ci] = np.where(gc, heim, gast)
+        im_sb[rows, meister[ci]] = True
+    sb = spiel(22, meister[0], meister[1], neutral=True)
+    titel[rows, np.where(sb, meister[0], meister[1])] = True
+
+    def pc(x, i):
+        return round(100 * float(x[:, i].mean()), 1)
+    erg = {}
+    for t in codes:
+        i = idx[t]
+        e = {"w": round(float(wins[:, i].mean()), 1),
+             "po": round(100 * float(playoff[:, i].mean())),
+             "dv": round(100 * float(div_win[:, i].mean())),
+             "bye": pc(bye, i), "r2": pc(runde2, i), "cf": pc(cf, i),
+             "sb": pc(im_sb, i), "titel": pc(titel, i),
+             "konf": "AFC" if conf_of[i] == 0 else "NFC" if conf_of[i] == 1 else None}
+        if platz_zahl[i].sum() > 0:
+            k = int(np.argmax(platz_zahl[i]))
+            e["platz"], e["platz_p"] = k, round(100 * float(platz_zahl[i, k]) / n, 1)
+        erg[t] = e
+    return erg
 
 
 def build_depth_charts(season, rate, inj_status):
@@ -2168,7 +2332,8 @@ def write_history_and_report(line_moves_report, teams, sched, season, model, pro
         lines += ["", "## Saisonprojektion (10.000 Simulationen)", ""]
         top = sorted(proj.items(), key=lambda x: -x[1]["w"])[:8]
         for t, p in top:
-            lines.append(f"- {NAMES.get(t, t)}: Ø {p['w']} Siege · Playoffs {p['po']} % · Division {p['dv']} %")
+            lines.append(f"- {NAMES.get(t, t)}: Ø {p['w']} Siege · Playoffs {p['po']} % · Division {p['dv']} %"
+                         + (f" · Super Bowl {p['sb']} % · Titel {p['titel']} %" if "titel" in p else ""))
     if duel and duel["n"] > 0:
         lines += ["", "## Vegas-Duell", "",
                   f"Modell {duel['m']}/{duel['n']} ({100*duel['m']/duel['n']:.1f} %) vs. Vegas {duel['v']}/{duel['n']} ({100*duel['v']/duel['n']:.1f} %)"]

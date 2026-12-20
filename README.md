@@ -44,6 +44,10 @@ Selbstlernendes NFL-Vorhersagesystem mit öffentlich nachprüfbarer Bilanz.
 - **Monatliche Selbstprüfung:** wiederholt die Ablation und die Kalibrierung mit
   den Daten von heute und schreibt `PRUEFUNG.md`. Sie ändert das Modell *nicht*;
   eine Empfehlung gibt es nur, wenn das 95 %-Intervall die Null nicht enthält.
+- **Playoff-Simulation:** 10.000 Durchläufe von Restsaison und Playoffs mit
+  Setzliste, Freilos, Neusetzung nach der Wildcard-Runde und neutralem Super
+  Bowl. Ergibt für jedes Team die Chance auf Playoffs, Freilos, jede Runde und
+  den Titel (Tab *Playoffs*).
 - **Depth Charts** mit Injury-Status, Live-Wahrscheinlichkeiten während der
   Spiele und ein Tippschein-Rechner mit Erwartungswert-Logik
 
@@ -64,6 +68,8 @@ Selbstlernendes NFL-Vorhersagesystem mit öffentlich nachprüfbarer Bilanz.
 | Hält das Früh-Signal, wenn man es vorab einfriert? | Bisher ja. 91 eingefrorene Spiele bis 20.12.2026: Korrelation +0,37, t = 3,8. Lag das Modell mehr als 5 Punkte unter der Dienstagsquote, fiel die Quote bis zum Anpfiff im Schnitt um 4,0 Punkte; lag es mehr als 5 darüber, stieg sie um 1,8. Die 43 Früh-Wetten schlugen zu 65 % die Schlussquote, beim Geld stehen sie bei −0,2 % (Intervall −35 % bis +38 %, also noch Rauschen). | `frueh_protokoll.csv` |
 | Was ist in Woche 18 anders? | Teams mit sicherem Playoff-Platz schonen Stammspieler, das sieht nur der Markt. 2010–2025 traf der Markt in der letzten Hauptrundenwoche 72,3 %, Elo 66,4 %; der LogLoss-Abstand war 0,075 statt sonst 0,018. | 20.12.2026 |
 | Heimvorteil auf neutralem Platz? | Weg damit. In 76 neutralen Spielen 2010–2025 (Super Bowl, Auslandsspiele) gewann die nominelle Heimmannschaft 46,1 %. Ohne Heimvorteil LogLoss 0,6452, mit 0,6517. | 20.12.2026 |
+| Wann weiß das Modell etwas vor dem Markt? | Von Sonntag bis Mittwoch am meisten. Aus dem Git-Verlauf nachgerechnet (Wochen 8–15, je rund 90 Spiele): Korrelation zwischen Modellabstand und späterer Quotenbewegung So/Mo +0,47 (t = 5,0), Di/Mi +0,38, Mi/Do +0,27. Kein Messartefakt: Der Abstand sagt auch die Bewegung voraus, die erst 20 Stunden später beginnt (t = 3,7). | `zeitpunkt_test.py` |
+| Was frisst die Marge? | Unsere Quelle (nflverse) rechnet im Schnitt 4,2 % Marge ein. Eine Kombi aus fair bewerteten Tipps verliert damit im Erwartungswert: 2er 7,8 %, 4er 15 %, 6er 21,7 %. | 20.12.2026 |
 | Taugt die Regel des Spieltags-Scheins? | Nein: −4,7 % je Wette über 2016–2025 (569 Wetten), schlechter als blind jeden Favoriten (−3,1 %). | 01.11.2026 |
 
 ## Playoffs
@@ -80,6 +86,11 @@ spätestens am Super Bowl stehen geblieben.
   auf dem Papier „Heim“ ist. Im Spielplan steht dafür `n: 1`.
 - **Saisonprojektion** zählt nur Hauptrundenspiele. Playoff-Siege landen nicht
   mehr in der Bilanz der Saison.
+- **Playoff-Baum** (seit 20.12.2026): Setzliste aus der simulierten Tabelle,
+  Gleichstand per direktem Vergleich, dann Divisions- bzw. Conference-Bilanz,
+  dann Zufall (gemeinsame Gegner und Strength of Victory fehlen). Offene Spiele
+  mit Quote laufen mit der Marktchance, jedes denkbare Playoff-Duell mit dem
+  Modell. Stehen echte Paarungen fest, gelten sie statt unserer Setzliste.
 - **Plausibilitätsprüfung:** Der Heimsieg-Anteil wird erst ab 10 offenen Spielen
   geprüft. Mit einem einzigen Super-Bowl-Spiel lag er zwangsläufig bei 0 % oder
   100 % und hätte den Lauf abgebrochen.
@@ -135,6 +146,7 @@ spät, zur vollen Stunde besonders.
 - `data/app_data.json` – Daten für die Website
 - `data/vegas_duel.csv` – eingefrorene Picks mit Zeitstempel
 - `data/ki_protokoll.csv` – eingefrorene Modell+KI-Wahrscheinlichkeiten
+- `zeitpunkt_test.py` – wann das Modell dem Markt voraus ist (aus dem Git-Verlauf)
 - `src/` – Quelle der Oberfläche, Build und Prüfskripte (eigenes README)
 - `REPORT.md` – täglicher Bericht inkl. Wochenauswertung
 - `SYSTEMTEST.md` – Validierung auf Saison 2025

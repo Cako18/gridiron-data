@@ -6,7 +6,7 @@ Die urspruengliche Quelle ging verloren; im Repo lag nur das fertige
 Bundle. `nfl-predictor.jsx` ist der Neuaufbau, und er ist noch nicht
 fertig.
 
-Alle sieben Tabs sind gebaut und gegen echte Daten in Chromium
+Alle acht Tabs sind gebaut und gegen echte Daten in Chromium
 gerendert, ohne Konsolenfehler.
 
 | Tab | Inhalt |
@@ -18,6 +18,7 @@ gerendert, ohne Konsolenfehler.
 | Vegas-Duell | Bilanz, CLV, Kalibrierung mit Signifikanztest, Modell gegen Modell+KI, Merkmalsguete, bester Call |
 | Elo-Ranking | Sortierung nach Elo/Offense/Defense, Elo-Verlauf, Projektion, QB mit Verletzungsmarke |
 | QB-Ranking | Starter nach Modellwert/Ausfall/Form, Saisonzahlen, Stil, Vertreter; verletzter Starter bleibt durchgestrichen stehen, der Vertreter bekommt eine eigene Zeile |
+| Playoffs | Drei Titelfavoriten, je Conference alle Teams ab 0,5 % Playoff-Chance mit Playoffs / Freilos / Divisional / Conference-Finale / Super Bowl / Titel und haeufigstem Setzplatz |
 
 ### Bewusst nicht uebernommen
 
@@ -26,7 +27,7 @@ gerendert, ohne Konsolenfehler.
 | Einzelanalyse per Claude-API | Der Aufruf im alten Bundle sendet keinen `x-api-key`. Auf GitHub Pages schlaegt er immer fehl - toter Code. (Immerhin: es liegt damit auch kein Schluessel im oeffentlichen Bundle.) |
 | Archetyp-Korrelationen | `Saisonstart` korreliert mit 0,72 zu `Heimfavorit` und 0,70 zu `Enges Spiel` - weil die Marke frueh in der Saison auf jedes Spiel zutrifft. Ein Artefakt, keine Erkenntnis. |
 
-**Live laeuft `app31.js`** (seit 20.12.2026: Playoff-Wochen mit Namen, neutraler Platz, Hinweis zu Woche 18; davor `app30.js` seit 01.11.2026 mit Prognose = Quote, Früh-Schein und Markt-Rating; TV-Look seit 22.09.2026, `app29.js` ist geloescht). Der Neuaufbau ging
+**Live laeuft `app32.js`** (seit 20.12.2026 abends: Tab Playoffs mit Bracket-Simulation; davor `app31.js` mit Playoff-Wochen, neutralem Platz und Hinweis zu Woche 18, davor `app30.js` seit 01.11.2026 mit Prognose = Quote, Früh-Schein und Markt-Rating; TV-Look seit 22.09.2026, `app29.js` ist geloescht). Der Neuaufbau ging
 am selben Tag als `app27.js` online, vorgezogen fuer das QB-Ranking. Der
 Seite-an-Seite-Vergleich mit identischem Feed
 (`pruef/vergleich2.mjs`) war bestanden. Zwei Abweichungen zur alten Seite
@@ -120,7 +121,8 @@ Die App liest zwei Dateien von `raw.githubusercontent.com`:
 | `ki_bewegung{}` | `n`, `gesamt`, `bewegung` (Punkte in KI-Richtung), `mit_ki`/`gegen_ki` (%), `t` |
 | `qbs{}` | je Team `starter` und `backup` (`n` Name, `r` Modellwert, `roh` Rohwert, `starts`, `neu`, `form`, `stil`), `ausfall` = Siegchance mit minus ohne Starter, `p_mit` |
 | `duel{}` | Bilanz gegen den Markt, Kalibrierung, CLV, `ki` = Zwischenstand Modell gegen Modell+KI |
-| `line_moves{}`, `depth{}`, `lineups{}`, `proj{}` | Zusatzdaten der uebrigen Tabs |
+| `proj{}` | je Team: `w` erwartete Siege (nur Hauptrunde), `po` Playoffs %, `dv` Division %, `bye` Freilos %, `r2` Divisional-Runde %, `cf` Conference-Finale %, `sb` im Super Bowl %, `titel` %, `konf` AFC/NFC, `platz`/`platz_p` haeufigster Setzplatz und wie oft. Ohne `titel` (alter Export) zeigt der Playoff-Tab einen Hinweis |
+| `line_moves{}`, `depth{}`, `lineups{}` | Zusatzdaten der uebrigen Tabs |
 
 **`model.json`**: `features`, `mean`, `scale`, `coef`, `intercept` -
 die logistische Regression, nachgerechnet in `predictHome()`. Alle Aufrufe laufen ueber `predictGame()`: bei `n = 1` rechnet es das Spiel in beide Richtungen und nimmt den Mittelwert, genau wie `predict_game()` in der Pipeline.

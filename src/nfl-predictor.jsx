@@ -495,6 +495,7 @@ const TABS = [
   ["duel", "Vegas-Duell"],
   ["rank", "Elo-Ranking"],
   ["qb", "QB-Ranking"],
+  ["po", "Playoffs"],
 ];
 
 function TabLeiste({ aktiv, setAktiv, fertig }) {
@@ -2967,10 +2968,136 @@ function VegasDuellTab({ data }) {
 
 /* ------------------------------------------------------------------ App */
 
+/* ------------------------------------------------------------ Playoffs */
+
+const PO_SPALTEN = [
+  ["po", "PO", "Playoffs erreicht"],
+  ["bye", "Bye", "Platz 1, Freilos in der Wildcard-Runde"],
+  ["r2", "DIV", "Divisional-Runde erreicht"],
+  ["cf", "CF", "Conference-Finale erreicht"],
+  ["sb", "SB", "im Super Bowl"],
+  ["titel", "Titel", "gewinnt den Super Bowl"],
+];
+
+function poZahl(x) {
+  if (x === undefined || x === null) return "–";
+  if (x >= 99.95) return "100";
+  if (x <= 0) return "–";
+  if (x < 0.1) return "<0,1";
+  return x >= 10 ? String(Math.round(x)) : x.toFixed(1).replace(".", ",");
+}
+
+function PlayoffZeile({ code, p, max }) {
+  const titelAnteil = max > 0 ? Math.min(1, p.titel / max) : 0;
+  return (
+    <div style={{
+      display: "grid", gridTemplateColumns: "minmax(78px, 1.3fr) repeat(6, minmax(34px, 1fr))",
+      alignItems: "center", gap: 4, padding: "8px 10px",
+      background: C.surface, border: `1px solid ${C.line}`, borderRadius: 10, marginBottom: 5,
+    }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
+        <TeamChip code={code} gross={28} />
+        <div style={{ minWidth: 0 }}>
+          <div style={{ fontFamily: FONT.head, fontWeight: 700, fontSize: 16, color: C.text, lineHeight: 1 }}>{code}</div>
+          <div style={{ fontFamily: FONT.mono, fontSize: 9, color: C.muted3, marginTop: 2, whiteSpace: "nowrap" }}>
+            {p.platz && p.po > 0 ? `meist #${p.platz}` : `${p.w.toFixed(1)} S.`}
+          </div>
+        </div>
+      </div>
+      {PO_SPALTEN.map(([k]) => {
+        const titel = k === "titel";
+        return (
+          <div key={k} style={{
+            textAlign: "right", fontFamily: titel ? FONT.head : FONT.mono,
+            fontWeight: titel ? 800 : 400, fontSize: titel ? 19 : 12,
+            color: titel ? C.gold : p[k] >= 99.95 ? C.green : p[k] > 0 ? C.text2 : C.muted3,
+          }}>
+            {k === "po" ? (p.po > 0 ? String(Math.round(p.po)) : "–") : poZahl(p[k])}
+            {titel && p.titel >= 1 && (
+              <div style={{ height: 3, marginTop: 3, marginLeft: "auto", width: `${Math.max(4, 100 * titelAnteil)}%`, background: C.gold, borderRadius: 2, opacity: 0.8 }} />
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PlayoffTab({ data }) {
+  const proj = data.proj || {};
+  const hatBaum = Object.values(proj).some((p) => p && p.titel !== undefined);
+  if (!hatBaum) {
+    return (
+      <p style={{ padding: 24, fontFamily: FONT.mono, fontSize: 12, color: C.muted3 }}>
+        Die Playoff-Simulation kommt mit dem nächsten Daten-Update.
+      </p>
+    );
+  }
+  const alle = Object.entries(proj).filter(([, p]) => p && p.titel !== undefined);
+  const max = Math.max(...alle.map(([, p]) => p.titel));
+  const top = [...alle].sort((a, b) => b[1].titel - a[1].titel).slice(0, 3);
+  const playoffsLaufen = data.schedule.some((g) => g.w > 18);
+  return (
+    <div style={{ padding: "14px 16px 40px", maxWidth: 1100, margin: "0 auto" }}>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        {top.map(([code, p], i) => (
+          <Kachel key={code} titel={`${i + 1}. Favorit`} wert={`${poZahl(p.titel)} %`}
+            unter={`${namensTeile(code).join(" ")} · im Super Bowl ${poZahl(p.sb)} %`}
+            farbe={i === 0 ? C.gold : C.text} />
+        ))}
+      </div>
+      {["AFC", "NFC"].map((k) => {
+        const reihe = alle.filter(([, p]) => p.konf === k)
+          .sort((a, b) => b[1].titel - a[1].titel || b[1].po - a[1].po || b[1].w - a[1].w);
+        const drin = reihe.filter(([, p]) => p.po >= 0.5);
+        const raus = reihe.length - drin.length;
+        return (
+          <Abschnitt key={k} titel={k} hinweis={raus ? `${raus} Teams ohne realistische Chance (unter 0,5 %) ausgeblendet.` : null}>
+            <div style={{
+              display: "grid", gridTemplateColumns: "minmax(78px, 1.3fr) repeat(6, minmax(34px, 1fr))",
+              gap: 4, padding: "0 10px 5px",
+            }}>
+              <span />
+              {PO_SPALTEN.map(([key, kurz, lang]) => (
+                <span key={key} title={lang} style={{
+                  textAlign: "right", fontFamily: FONT.head, fontWeight: 700, fontSize: 12,
+                  letterSpacing: "0.08em", textTransform: "uppercase", color: key === "titel" ? C.gold : C.muted,
+                }}>{kurz}</span>
+              ))}
+            </div>
+            {drin.map(([code, p]) => <PlayoffZeile key={code} code={code} p={p} max={max} />)}
+          </Abschnitt>
+        );
+      })}
+      <Abschnitt titel="So wird gerechnet">
+        <div style={{ fontFamily: FONT.mono, fontSize: 10.5, color: C.muted, lineHeight: 1.7 }}>
+          <p style={{ margin: "0 0 8px" }}>
+            Alle Zahlen in Prozent, aus 10.000 Durchläufen der Restsaison und der Playoffs.
+            {playoffsLaufen ? " Gespielte Playoff-Spiele stehen fest, angesetzte gehen mit ihrer Quote ein." : ""}
+            {" "}Offene Spiele mit Quote laufen mit der Marktchance, alles andere (spätere Wochen, jedes
+            denkbare Playoff-Duell) mit unserem Modell. Der Super Bowl ist neutral, sonst hat das besser
+            gesetzte Team Heimrecht. Nach der Wildcard-Runde spielt Platz 1 gegen das schlechteste
+            verbliebene Team.
+          </p>
+          <p style={{ margin: "0 0 8px" }}>
+            Gleichstand in der Tabelle: direkter Vergleich, dann Divisions- bzw. Conference-Bilanz,
+            dann Zufall. Die weiteren NFL-Kriterien (gemeinsame Gegner, Strength of Victory) fehlen.
+            Sie entscheiden selten, und um den Titel fast nie.
+          </p>
+          <p style={{ margin: 0 }}>
+            {PO_SPALTEN.map(([, kurz, lang]) => `${kurz} = ${lang}`).join(" · ")}. „meist #3“ heißt:
+            der häufigste Setzplatz in den Durchläufen.
+          </p>
+        </div>
+      </Abschnitt>
+    </div>
+  );
+}
+
 function App() {
   const { status, data, model, ki, eloHist, err } = useGridironData();
   const [tab, setTab] = useState("sched");
-  const FERTIG = ["sched", "live", "match", "slip", "duel", "rank", "qb"];
+  const FERTIG = ["sched", "live", "match", "slip", "duel", "rank", "qb", "po"];
 
   if (status === "laedt") {
     return (
@@ -3002,6 +3129,7 @@ function App() {
       {tab === "duel" && <VegasDuellTab data={data} />}
       {tab === "rank" && <EloRankingTab data={data} eloHist={eloHist} />}
       {tab === "qb" && <QbRankingTab data={data} />}
+      {tab === "po" && <PlayoffTab data={data} />}
     </Rahmen>
   );
 }
