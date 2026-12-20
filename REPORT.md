@@ -42,14 +42,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- 49ers: Ø 15.4 Siege · Playoffs 100 % · Division 100 %
-- Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 %
-- Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 76 %
-- Bears: Ø 12.7 Siege · Playoffs 99 % · Division 42 %
-- Vikings: Ø 12.7 Siege · Playoffs 100 % · Division 42 %
-- Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 82 %
-- Lions: Ø 11.9 Siege · Playoffs 96 % · Division 16 %
-- Chiefs: Ø 11.9 Siege · Playoffs 99 % · Division 24 %
+- 49ers: Ø 15.4 Siege · Playoffs 100 % · Division 100 % · Super Bowl 50.9 % · Titel 29.4 %
+- Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 % · Super Bowl 50.9 % · Titel 29.7 %
+- Bears: Ø 12.7 Siege · Playoffs 99 % · Division 33 % · Super Bowl 13.0 % · Titel 5.7 %
+- Broncos: Ø 12.7 Siege · Playoffs 100 % · Division 68 % · Super Bowl 16.5 % · Titel 7.0 %
+- Vikings: Ø 12.6 Siege · Playoffs 100 % · Division 49 % · Super Bowl 12.5 % · Titel 4.9 %
+- Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 80 % · Super Bowl 13.0 % · Titel 5.8 %
+- Lions: Ø 11.9 Siege · Playoffs 96 % · Division 18 % · Super Bowl 6.1 % · Titel 2.1 %
+- Chiefs: Ø 11.9 Siege · Playoffs 99 % · Division 32 % · Super Bowl 10.3 % · Titel 4.7 %
 
 ## Vegas-Duell
 
