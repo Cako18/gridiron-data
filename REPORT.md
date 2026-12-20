@@ -10,7 +10,7 @@ Stand: 2026-12-20 · Saison 2026 · Modell trainiert auf 4208 Spielen (2026-12-2
 - Texans über Jaguars – 55 % **[MÜNZWURF]** · KI ▲ 59 %
 - Giants über Browns – 53 % **[MÜNZWURF]** · KI • 53 %
 - Steelers über Ravens – 66 % · KI • 66 %
-- Buccaneers über Saints – 79 % **[BANK]** · KI ▲ 80 %
+- Buccaneers über Saints – 79 % **[BANK]** · KI • 79 %
 - Colts über Titans – 55 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 55 %
 - Commanders über Falcons – 65 % · KI • 65 %
 - Jets über Cardinals – 55 % **[MÜNZWURF]** · KI • 55 %
