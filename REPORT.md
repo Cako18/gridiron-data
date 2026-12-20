@@ -7,29 +7,29 @@ Stand: 2026-12-20 · Saison 2026 · Modell trainiert auf 4208 Spielen (2026-12-2
 **2026-12-20**
 - Bengals über Panthers – 67 % · KI • 67 %
 - Packers über Dolphins – 87 % **[BANK]** · KI ▼ 87 %
-- Texans über Jaguars – 55 % **[MÜNZWURF]** · KI ▲ 59 %
+- Texans über Jaguars – 55 % **[MÜNZWURF]** · KI ▲ 58 %
 - Giants über Browns – 53 % **[MÜNZWURF]** · KI • 53 %
 - Steelers über Ravens – 66 % · KI • 66 %
 - Buccaneers über Saints – 79 % **[BANK]** · KI • 79 %
 - Colts über Titans – 55 % **[GEGEN DEN MARKT - historisch hatte der Markt 57 % recht]** · KI • 55 %
-- Commanders über Falcons – 65 % · KI • 65 %
+- Commanders über Falcons – 66 % · KI • 66 %
 - Jets über Cardinals – 55 % **[MÜNZWURF]** · KI • 55 %
 - Rams über Cowboys – 60 % · KI • 60 %
 - Broncos über Raiders – 79 % **[BANK]** · KI • 79 %
 - Vikings über Lions – 63 % · KI • 63 %
 **2026-12-21**
-- Chiefs über Patriots – 81 % **[BANK]** · KI • 81 %
+- Chiefs über Patriots – 82 % **[BANK]** · KI • 82 %
 
 4 BANK-Picks (gemessen 76,9 %) · 3 Münzwürfe (59,2 %) · 1 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
-- ▲ Jaguars: +23 (jetzt 1624)
-- ▼ Steelers: -23 (jetzt 1557)
+- ▲ Jaguars: +26 (jetzt 1627)
+- ▼ Steelers: -24 (jetzt 1555)
 - ▲ Bills: +15 (jetzt 1721)
-- ▼ Bears: -15 (jetzt 1663)
-- ▲ Seahawks: +8 (jetzt 1669)
-- ▼ Eagles: -8 (jetzt 1362)
+- ▼ Bears: -14 (jetzt 1663)
+- ▲ 49ers: +9 (jetzt 1720)
+- ▼ Eagles: -8 (jetzt 1361)
 
 ## Wochenauswertung – Woche 15
 
@@ -45,8 +45,8 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - 49ers: Ø 15.4 Siege · Playoffs 100 % · Division 100 %
 - Bills: Ø 14.4 Siege · Playoffs 100 % · Division 100 %
 - Broncos: Ø 12.8 Siege · Playoffs 100 % · Division 76 %
-- Bears: Ø 12.7 Siege · Playoffs 99 % · Division 41 %
-- Vikings: Ø 12.7 Siege · Playoffs 100 % · Division 43 %
+- Bears: Ø 12.7 Siege · Playoffs 99 % · Division 42 %
+- Vikings: Ø 12.7 Siege · Playoffs 100 % · Division 42 %
 - Bengals: Ø 12.0 Siege · Playoffs 100 % · Division 82 %
 - Lions: Ø 11.9 Siege · Playoffs 96 % · Division 16 %
 - Chiefs: Ø 11.9 Siege · Playoffs 99 % · Division 24 %
