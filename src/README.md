@@ -26,7 +26,7 @@ gerendert, ohne Konsolenfehler.
 | Einzelanalyse per Claude-API | Der Aufruf im alten Bundle sendet keinen `x-api-key`. Auf GitHub Pages schlaegt er immer fehl - toter Code. (Immerhin: es liegt damit auch kein Schluessel im oeffentlichen Bundle.) |
 | Archetyp-Korrelationen | `Saisonstart` korreliert mit 0,72 zu `Heimfavorit` und 0,70 zu `Enges Spiel` - weil die Marke frueh in der Saison auf jedes Spiel zutrifft. Ein Artefakt, keine Erkenntnis. |
 
-**Live laeuft `app30.js`** (seit 01.11.2026: Prognose = Quote, Früh-Schein, Markt-Rating; davor `app29.js`, TV-Look seit 22.09.2026). Der Neuaufbau ging
+**Live laeuft `app31.js`** (seit 20.12.2026: Playoff-Wochen mit Namen, neutraler Platz, Hinweis zu Woche 18; davor `app30.js` seit 01.11.2026 mit Prognose = Quote, Früh-Schein und Markt-Rating; TV-Look seit 22.09.2026, `app29.js` ist geloescht). Der Neuaufbau ging
 am selben Tag als `app27.js` online, vorgezogen fuer das QB-Ranking. Der
 Seite-an-Seite-Vergleich mit identischem Feed
 (`pruef/vergleich2.mjs`) war bestanden. Zwei Abweichungen zur alten Seite
@@ -75,7 +75,7 @@ das Bundle zur Laufzeit `React is not defined`.
 
 | Skript | Prueft | Wann |
 |---|---|---|
-| `pruef/kreuzprobe.py` | Rechnet die Oberflaeche jedes Spiel exakt wie `predict_game()` der Pipeline? 4000 Zufallsspiele, kuenstliche Koeffizienten fuer alle elf Merkmale. | nach jeder Aenderung an `features()` oder `predict_game()` |
+| `pruef/kreuzprobe.py` | Rechnet die Oberflaeche jedes Spiel exakt wie `predict_game()` der Pipeline? 4000 Zufallsspiele, jedes vierte auf neutralem Platz, kuenstliche Koeffizienten fuer alle Merkmale. Vergleicht `predictGame()` (mit Mittelung bei neutralem Platz). | nach jeder Aenderung an `features()` oder `predict_game()` |
 | `pruef/alle.mjs` | Rendern alle sieben Tabs ohne Konsolenfehler? | vor jedem scharfen Build |
 | `pruef/qb.mjs` | QB-Ranking mit Daten und mit altem Export ohne `qbs` | nach Aenderungen am QB-Tab |
 | `pruef/vergleich2.mjs` | Zeigen alte und neue Seite bei gleichem Feed dasselbe? | bis zur Umstellung |
@@ -111,19 +111,19 @@ Die App liest zwei Dateien von `raw.githubusercontent.com`:
 | Feld | Inhalt |
 |---|---|
 | `generated` | Zeitstempel des Pipelinelaufs |
-| `schedule[]` | `w` Woche, `d` Datum, `t` Anstoss (ET), `a`/`h` Teams, `ar`/`hr` Ruhetage, `dv` Divisionsspiel, `as`/`hs` Punkte (`null` = offen), `mh`/`ma` Quoten |
+| `schedule[]` | `w` Woche, `d` Datum, `t` Anstoss (ET), `a`/`h` Teams, `ar`/`hr` Ruhetage, `dv` Divisionsspiel, `as`/`hs` Punkte (`null` = offen), `mh`/`ma` Quoten, `n` neutraler Platz (1 = kein Heimvorteil; Super Bowl, Auslandsspiele). Wochen 19-22 = Wildcard, Divisional, Conference, Super Bowl |
 | `teams{}` | `elo`, `off_epa`, `def_epa`, `cpoe`, `inj`, `qb`, `qb_new`, `qb_name`, `mr` (Markt-Rating, seit Nov. 2026), `qb_verletzt` |
 | `picks{}` | eingefrorene Prognosen: `pick`, `p`, `vp`, `pm`, `src`, `st` (`fix` = festgeschrieben) |
 | `analysis{}` | je Spiel: `tags`, `sd`, `conf`, `edge`, `arch_hit` |
 | `schein{}` | Wochenschein: `tipps[]` (`pick`, `p`, `p_markt`, `quote`, `ev`, `ev_markt`, `einsatz`, `gruende[]`, `fix`), `ev_summe`, `ev_markt_summe`, `regeln`, `bilanz` (schein gegen vergleich) |
-| `frueh{}` | Früh-Messung: `n`, `korr`, `t`, `bewegung` (Punkte zur Modellseite), `zu_uns`/`weg` (%), `wetten` (`n`, `treffer`, `roi`, `bewegung`), `offen[]` (aktueller Früh-Schein mit `quote`, `quote_jetzt`, `p_modell`, `p_markt`, `p_markt_jetzt`), `regeln` |
+| `frueh{}` | Früh-Messung: `n`, `korr`, `t`, `bewegung` (Punkte zur Modellseite), `zu_uns`/`weg` (%), `wetten` (`n`, `treffer`, `roi`, `bewegung`), `offen[]` (aktueller Früh-Schein mit `quote`, `quote_jetzt`, `p_modell`, `p_markt`, `p_markt_jetzt`), `regeln` (mit `sperrwochen`: Wochen ohne Früh-Schein und ohne Messung, derzeit `[18]`) |
 | `ki_bewegung{}` | `n`, `gesamt`, `bewegung` (Punkte in KI-Richtung), `mit_ki`/`gegen_ki` (%), `t` |
 | `qbs{}` | je Team `starter` und `backup` (`n` Name, `r` Modellwert, `roh` Rohwert, `starts`, `neu`, `form`, `stil`), `ausfall` = Siegchance mit minus ohne Starter, `p_mit` |
 | `duel{}` | Bilanz gegen den Markt, Kalibrierung, CLV, `ki` = Zwischenstand Modell gegen Modell+KI |
 | `line_moves{}`, `depth{}`, `lineups{}`, `proj{}` | Zusatzdaten der uebrigen Tabs |
 
 **`model.json`**: `features`, `mean`, `scale`, `coef`, `intercept` -
-die logistische Regression, nachgerechnet in `predictHome()`.
+die logistische Regression, nachgerechnet in `predictHome()`. Alle Aufrufe laufen ueber `predictGame()`: bei `n = 1` rechnet es das Spiel in beide Richtungen und nimmt den Mittelwert, genau wie `predict_game()` in der Pipeline.
 
 ## Regeln, die aus Fehlern stammen
 

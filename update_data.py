@@ -135,6 +135,10 @@ FEATURE_ORDER = ["elo_diff", "qb_diff", "off_diff", "def_diff", "cpoe_diff", "re
 # Selbstpruefung (pruefung.py) misst weiter, ob er bleibt.
 AKTIV = ["elo_diff", "qb_diff", "inj_diff", "mkt_diff"]
 
+# Seit 2021 hat die Hauptrunde 18 Wochen; 19-22 sind Wildcard, Divisional,
+# Conference Championship und Super Bowl (Nummerierung von nflverse).
+LETZTE_SAISONWOCHE = 18
+
 # Markt-Ratings: wie stark der Markt jedes Team in den letzten Monaten
 # eingeschaetzt hat, aus den Schlussquoten bereits gespielter Spiele.
 MR_HALBWERT_WOCHEN = 8      # aeltere Spiele zaehlen halb so viel je 8 Wochen
@@ -278,6 +282,16 @@ def markt_ratings(games_all):
     return merkmal, aktuell
 
 
+def neutral(g):
+    """1, wenn das Spiel auf neutralem Platz steigt: Super Bowl und die
+    Auslandsspiele (London, Muenchen, Madrid, Sao Paulo ...). Dort gibt es
+    keinen Heimvorteil. 2010-2025 gewannen die nominellen Heimteams auf
+    neutralem Platz nur 46,1 % von 76 Spielen; Elo mit Heimvorteil sagte 51,5 %,
+    ohne Heimvorteil war es klar besser (LogLoss 0,6452 statt 0,6517)."""
+    loc = g.get("location") if hasattr(g, "get") else None
+    return 1 if isinstance(loc, str) and loc.strip().lower() == "neutral" else 0
+
+
 def compute_elo(games):
     """Pre-Game-Elo pro Spiel + finale Ratings."""
     elo = defaultdict(lambda: float(START))
@@ -291,7 +305,7 @@ def compute_elo(games):
             cur = g["season"]
         h, a = g["home_team"], g["away_team"]
         eh.append(elo[h]); ea.append(elo[a])
-        d = elo[h] + HOME_ADV - elo[a]
+        d = elo[h] + (0 if neutral(g) else HOME_ADV) - elo[a]
         p = 1 / (1 + 10 ** (-d / 400))
         hs, as_ = g["home_score"], g["away_score"]
         act = 1.0 if hs > as_ else (0.5 if hs == as_ else 0.0)
@@ -319,7 +333,7 @@ def main():
             elo[t] += REG * (START - elo[t])
         print(f"  Saison-Regression angewandt ({last_elo_season} -> {current_season})")
     games["elo_home"], games["elo_away"] = eh, ea
-    games["elo_diff"] = games["elo_home"] + HOME_ADV - games["elo_away"]
+    games["elo_diff"] = games["elo_home"] + HOME_ADV * (1 - games.apply(neutral, axis=1)) - games["elo_away"]
     mr_spiel, mr_aktuell = markt_ratings(games_all)
     print(f"  Markt-Ratings: {len(mr_spiel)} Spiele, {len(mr_aktuell)} Teams aktuell")
 
@@ -638,6 +652,7 @@ def main():
             "hs": int(r["home_score"]) if done else None,
             "mh": ml_to_dec(r["home_moneyline"]),
             "ma": ml_to_dec(r["away_moneyline"]),
+            "n": neutral(r),
         })
 
     # ---------- Team-Export (EPA inkl. letztem Spiel) ----------
@@ -817,6 +832,8 @@ def simulate_season(sched, teams, model, n_sims=10000):
     for g in sched:
         if g["h"] not in idx or g["a"] not in idx:
             continue
+        if g["w"] > LETZTE_SAISONWOCHE:
+            continue                    # Playoff-Siege zaehlen nicht zur Bilanz
         if g["hs"] is not None:
             if g["hs"] > g["as"]:
                 base[idx[g["h"]]] += 1
@@ -1112,6 +1129,13 @@ def track_lines(games_all, season):
 # zum Anpfiff rauscht viel weniger als Sieg oder Niederlage; ein echter Vorsprung
 # zeigt sich dort nach etwa hundert Spielen statt nach zweitausend.
 FRUEH_MAX_TAGE = 6.0        # fruehestens 6 Tage vor Anpfiff ...
+# Die letzte Saisonwoche wird weder gewettet noch mitgemessen - festgelegt am
+# 20.12.2026, VOR dieser Woche: Dort schonen Teams ihre Stammspieler, und davon
+# weiss das Modell nichts. 2010-2025 lag Elo in der letzten Woche um 0,075
+# LogLoss hinter dem Markt, sonst nur um 0,018 (Markt 72 % Treffer, Elo 66 %).
+# Eine Abweichung vom Markt ist dort fast immer eine Kader-Nachricht, die das
+# Modell nicht kennt - kein Vorsprung.
+FRUEH_SPERRWOCHEN = {18}
 FRUEH_MIN_STUNDEN = 24.0    # ... und spaetestens 24 Stunden davor
 FRUEH_SCHWELLE = 0.05       # Dienstags-Schein: Modell mindestens 5 Punkte ueber der Quote
 FRUEH_MIN_QUOTE = 1.30      # kleinere Quoten kommen nicht auf den Schein
@@ -1126,10 +1150,12 @@ def _markt_heim(g):
 
 
 def _spiel(g):
+    """Eine Zeile aus games.csv als Eingabe fuer predict_game()."""
     return {"h": g["home_team"], "a": g["away_team"],
             "hr": int(g["home_rest"]) if pd.notna(g["home_rest"]) else 7,
             "ar": int(g["away_rest"]) if pd.notna(g["away_rest"]) else 7,
-            "t": g["gametime"] if pd.notna(g["gametime"]) else ""}
+            "t": g["gametime"] if pd.notna(g["gametime"]) else "",
+            "n": neutral(g)}
 
 
 def _t_wert(x):
@@ -1180,7 +1206,8 @@ def frueh_protokoll(games_all, teams, model, season, path="data/frueh_protokoll.
         ab = p - pm
         seite = g["home_team"] if ab > 0 else g["away_team"]
         q = dh if seite == g["home_team"] else da
-        wette = 1 if abs(ab) >= FRUEH_SCHWELLE and q >= FRUEH_MIN_QUOTE else 0
+        wette = 1 if (abs(ab) >= FRUEH_SCHWELLE and q >= FRUEH_MIN_QUOTE
+                      and int(g["week"]) not in FRUEH_SPERRWOCHEN) else 0
         zeilen[key] = [key, now.isoformat(timespec="minutes"), f"{std:.1f}", f"{p:.4f}", f"{pm:.4f}",
                        f"{dh:.2f}", f"{da:.2f}", g["home_team"], seite, f"{ab:.4f}", str(wette)]
         neu += 1
@@ -1207,6 +1234,8 @@ def frueh_protokoll(games_all, teams, model, season, path="data/frueh_protokoll.
         i = info.get(key)
         if not i:
             continue
+        if int(key.split("-")[0]) in FRUEH_SPERRWOCHEN:
+            continue                    # festgehalten, aber nicht gewertet (siehe oben)
         ab, pm0, seite = float(r[9]), float(r[4]), r[8]
         gestartet = i["ko"] is not None and i["ko"] <= now
         if gestartet and i["pm"] is not None:
@@ -1230,7 +1259,8 @@ def frueh_protokoll(games_all, teams, model, season, path="data/frueh_protokoll.
                               "p_markt_jetzt": None if pm_jetzt is None else round(pm_jetzt, 4),
                               "stamp": r[1]})
     res = {"regeln": {"max_tage": FRUEH_MAX_TAGE, "min_stunden": FRUEH_MIN_STUNDEN,
-                      "schwelle": FRUEH_SCHWELLE, "min_quote": FRUEH_MIN_QUOTE},
+                      "schwelle": FRUEH_SCHWELLE, "min_quote": FRUEH_MIN_QUOTE,
+                      "sperrwochen": sorted(FRUEH_SPERRWOCHEN)},
            "eingefroren": len(zeilen), "n": len(dev), "offen": sorted(offen, key=lambda x: x["ko"])}
     if len(dev) >= 3:
         korr = float(np.corrcoef(dev, mov_heim)[0, 1]) if np.std(dev) > 0 and np.std(mov_heim) > 0 else None
@@ -1429,10 +1459,7 @@ def wochenschein(games_all, teams, model, season, analysis, line_moves,
     kandidaten, vergleich = [], []
     for _, g in spiele.iterrows():
         key = f"{woche}-{g['away_team']}-{g['home_team']}"
-        gg = {"h": g["home_team"], "a": g["away_team"],
-              "hr": int(g["home_rest"]) if pd.notna(g["home_rest"]) else 7,
-              "ar": int(g["away_rest"]) if pd.notna(g["away_rest"]) else 7,
-              "t": g["gametime"] if pd.notna(g["gametime"]) else ""}
+        gg = _spiel(g)
         p_home = predict_game(gg, teams, model)
         dh, da = ml_to_dec(g["home_moneyline"]), ml_to_dec(g["away_moneyline"])
         if p_home is None or not dh or not da:
@@ -1593,10 +1620,7 @@ def vegas_duel(games_all, teams, model, season):
                 if key in rows and not played:
                     del rows[key]
                 continue
-            gg = {"h": g["home_team"], "a": g["away_team"],
-                  "hr": int(g["home_rest"]) if pd.notna(g["home_rest"]) else 7,
-                  "ar": int(g["away_rest"]) if pd.notna(g["away_rest"]) else 7,
-                  "t": g["gametime"] if pd.notna(g["gametime"]) else ""}
+            gg = _spiel(g)
             p = predict_game(gg, teams, model)
             if p is None:
                 continue
@@ -1617,10 +1641,7 @@ def vegas_duel(games_all, teams, model, season):
             r[7] = "fix"                          # ab jetzt unveraenderlich
         if not played:
             if not r[4]:
-                gg = {"h": g["home_team"], "a": g["away_team"],
-                      "hr": int(g["home_rest"]) if pd.notna(g["home_rest"]) else 7,
-                      "ar": int(g["away_rest"]) if pd.notna(g["away_rest"]) else 7,
-                      "t": g["gametime"] if pd.notna(g["gametime"]) else ""}
+                gg = _spiel(g)
                 p = predict_game(gg, teams, model)
                 if p is not None:
                     r[4] = f"{max(p, 1 - p):.4f}"
@@ -1802,16 +1823,20 @@ def sanity_checks(out, model, sched, teams, proj):
             problems.append(f"ungueltige Wahrscheinlichkeit {p} bei {g['a']}@{g['h']}")
             break
         probs.append(p)
-    if probs:
+    # Der Heimsieg-Anteil sagt erst bei vielen Spielen etwas. In den Playoffs
+    # stehen zwei bis sechs offene Spiele im Plan, beim Super Bowl nur eines -
+    # dort waere jeder Anteil "unplausibel" und der Lauf braeche ab.
+    if len(probs) >= 10:
         heim = sum(1 for p in probs if p >= 0.5) / len(probs)
         if not (0.45 <= heim <= 0.80):
             problems.append(f"Heimsieg-Anteil unplausibel: {100*heim:.0f} %")
+    if probs:
         if max(probs) > 0.97 or min(probs) < 0.03:
             problems.append(f"extreme Vorhersage ({100*min(probs):.1f} % / {100*max(probs):.1f} %)")
 
     if proj:
         siege = sum(p["w"] for p in proj.values())
-        n_games = len([g for g in sched if g.get("w")])
+        n_games = len([g for g in sched if g.get("w") and g["w"] <= LETZTE_SAISONWOCHE])
         if n_games and abs(siege - n_games) > max(4, n_games * 0.02):
             problems.append(f"Projektion summiert {siege:.1f} Siege statt {n_games}")
         po = sum(p["po"] for p in proj.values()) / 100
@@ -2003,6 +2028,22 @@ def qb_rangliste(teams, qb_lage, depth_qbs, qb_rating, qb_starts, qperf, pl,
 
 
 def predict_game(g, teams, model, adj_home=0, adj_away=0):
+    """Siegwahrscheinlichkeit des Heimteams.
+
+    Auf neutralem Platz ("n": 1) wird das Spiel zweimal gerechnet, einmal mit
+    jedem Team als Gastgeber, und gemittelt. Damit faellt ALLES weg, was das
+    Modell dem Heimteam gutschreibt - der Elo-Bonus, der Achsenabschnitt und die
+    Ruhetage-Richtung -, ohne dass dafuer neu trainiert werden muss.
+    """
+    p1 = _predict_seite(g, teams, model, adj_home, adj_away)
+    if not g.get("n") or p1 is None:
+        return p1
+    g2 = dict(g, h=g["a"], a=g["h"], hr=g.get("ar", 7), ar=g.get("hr", 7), n=0)
+    p2 = _predict_seite(g2, teams, model, adj_away, adj_home)
+    return p1 if p2 is None else (p1 + (1 - p2)) / 2
+
+
+def _predict_seite(g, teams, model, adj_home=0, adj_away=0):
     h, a = teams.get(g["h"]), teams.get(g["a"])
     if not h or not a:
         return None
@@ -2206,10 +2247,7 @@ def ki_protokoll(games_all, teams, model, season, path="data/ki_protokoll.csv"):
         d = duell.get(key)
         if not d or d[7] != "fix":
             continue                              # erst mit dem Modell-Pick zusammen einfrieren
-        gg = {"h": g["home_team"], "a": g["away_team"],
-              "hr": int(g["home_rest"]) if pd.notna(g["home_rest"]) else 7,
-              "ar": int(g["away_rest"]) if pd.notna(g["away_rest"]) else 7,
-              "t": g["gametime"] if pd.notna(g["gametime"]) else ""}
+        gg = _spiel(g)
         adj = ki.get(key) or {}
         ha, aa = int(adj.get("ha", 0) or 0), int(adj.get("aa", 0) or 0)
         p_model = predict_game(gg, teams, model)

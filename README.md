@@ -35,6 +35,8 @@ Selbstlernendes NFL-Vorhersagesystem mit öffentlich nachprüfbarer Bilanz.
   Stelle, an der das Modell erkennbar etwas weiß, das der Markt erst später
   einpreist. Liegt das Modell mindestens 5 Punkte über der Quote (Quote ab 1,30),
   steht der Tipp als Testlauf auf dem Früh-Schein. `data/frueh_protokoll.csv`.
+  In Woche 18 pausiert der Früh-Schein, und die Woche zählt nicht in die
+  Messung (siehe *Playoffs*).
 - **Spieltags-Schein (nur noch im Hintergrund):** die alte Regel – Einzelwetten
   bei Einigkeit mit dem Markt, Quote ab 1,30 – verlor im Zehn-Jahres-Test 4,7 %
   je Wette. Sie läuft zur Kontrolle weiter (`schein_protokoll.csv`), wird aber
@@ -59,7 +61,32 @@ Selbstlernendes NFL-Vorhersagesystem mit öffentlich nachprüfbarer Bilanz.
 | Elo neu einstellen, neuere Saisons stärker gewichten, QB-Zuordnung aus echten Pässen? | Alles nichts: −0,0004, −0,0005, −0,0002 LogLoss, alle Intervalle enthalten die Null. | 01.11.2026 |
 | Hilft ein Markt-Rating (Teamstärke aus vergangenen Schlussquoten)? | Ja, knapp: LogLoss −0,0031 (95 %: −0,0066 bis +0,0005), Treffer 65,0 % statt 64,5 %, besser in 8 von 10 Saisons. Seit Nov. 2026 im Modell. | 01.11.2026 |
 | Weiß das Modell etwas vor dem Markt? | Möglicherweise am Dienstag: Lag es dort mehr als 5 Punkte über der Quote, bewegte sich der Markt bis zum Anpfiff im Schnitt 1,5 Punkte darauf zu (Korrelation +0,25, t = 2,67, 106 Spiele, rekonstruiert aus dem Git-Verlauf der Wochen 1–8/2026). Eine Saison – wird seit Nov. 2026 vorab eingefroren gemessen. | `frueh_protokoll.csv` |
+| Hält das Früh-Signal, wenn man es vorab einfriert? | Bisher ja. 91 eingefrorene Spiele bis 20.12.2026: Korrelation +0,37, t = 3,8. Lag das Modell mehr als 5 Punkte unter der Dienstagsquote, fiel die Quote bis zum Anpfiff im Schnitt um 4,0 Punkte; lag es mehr als 5 darüber, stieg sie um 1,8. Die 43 Früh-Wetten schlugen zu 65 % die Schlussquote, beim Geld stehen sie bei −0,2 % (Intervall −35 % bis +38 %, also noch Rauschen). | `frueh_protokoll.csv` |
+| Was ist in Woche 18 anders? | Teams mit sicherem Playoff-Platz schonen Stammspieler, das sieht nur der Markt. 2010–2025 traf der Markt in der letzten Hauptrundenwoche 72,3 %, Elo 66,4 %; der LogLoss-Abstand war 0,075 statt sonst 0,018. | 20.12.2026 |
+| Heimvorteil auf neutralem Platz? | Weg damit. In 76 neutralen Spielen 2010–2025 (Super Bowl, Auslandsspiele) gewann die nominelle Heimmannschaft 46,1 %. Ohne Heimvorteil LogLoss 0,6452, mit 0,6517. | 20.12.2026 |
 | Taugt die Regel des Spieltags-Scheins? | Nein: −4,7 % je Wette über 2016–2025 (569 Wetten), schlechter als blind jeden Favoriten (−3,1 %). | 01.11.2026 |
+
+## Playoffs
+
+Seit 20.12.2026 kommt die Pipeline mit der Postseason klar. Vorher wäre sie
+spätestens am Super Bowl stehen geblieben.
+
+- **Wochen 19 bis 22** heißen auf der Seite Wildcard, Divisional, Conference
+  und Super Bowl (kurz WC, DIV, CONF, SB). nflverse trägt die Spiele erst nach
+  Woche 18 ein, also Anfang Januar.
+- **Neutraler Platz:** Spiele mit `location = Neutral` bekommen keinen
+  Heimvorteil, weder im Elo noch im Training. Für die Prognose rechnet das Modell
+  das Spiel in beide Richtungen und nimmt den Mittelwert, damit es egal ist, wer
+  auf dem Papier „Heim“ ist. Im Spielplan steht dafür `n: 1`.
+- **Saisonprojektion** zählt nur Hauptrundenspiele. Playoff-Siege landen nicht
+  mehr in der Bilanz der Saison.
+- **Plausibilitätsprüfung:** Der Heimsieg-Anteil wird erst ab 10 offenen Spielen
+  geprüft. Mit einem einzigen Super-Bowl-Spiel lag er zwangsläufig bei 0 % oder
+  100 % und hätte den Lauf abgebrochen.
+- **Woche 18 gesperrt** für den Früh-Schein und die Früh-Messung
+  (`FRUEH_SPERRWOCHEN` in `update_data.py`, auf der Seite als
+  `frueh.regeln.sperrwochen`). Entschieden vorab am 20.12., nicht nach dem
+  Ergebnis.
 
 ## Lernt das System dazu?
 
@@ -82,7 +109,8 @@ Daraus folgen Änderungen – von Hand, mit Begründung.
 **Warum an der Marktbewegung gemessen wird:** Sieg oder Niederlage rauschen so
 stark, dass ein Vorsprung von zwei Prozentpunkten erst nach rund 2.000 Spielen
 nachweisbar ist – sieben Saisons. Die Bewegung der Quote bis zum Anpfiff rauscht
-viel weniger; dort zeigte sich ein Signal schon nach 106 Spielen.
+viel weniger; dort zeigte sich ein Signal schon nach 106 Spielen, und vorab
+eingefroren hält es bisher (91 Spiele, t = 3,8).
 
 ## Automatik
 

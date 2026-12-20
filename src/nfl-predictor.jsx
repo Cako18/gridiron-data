@@ -83,6 +83,31 @@ function predictHome(model, feat) {
 }
 
 /**
+ * Siegwahrscheinlichkeit des Heimteams fuer ein Spiel aus dem Spielplan.
+ * Auf neutralem Platz (g.n = 1: Super Bowl, Auslandsspiele) wird jedes Team
+ * einmal als Gastgeber gerechnet und gemittelt - so faellt der Heimvorteil
+ * komplett weg. Muss exakt wie predict_game() in update_data.py rechnen;
+ * pruef/kreuzprobe.py vergleicht beide.
+ */
+function predictGame(model, g, teams, kiadj = {}) {
+  const p1 = predictHome(model, features(g, teams, kiadj));
+  if (!g || !g.n || p1 === null) return p1;
+  const k = kiadj[`${g.w}-${g.a}-${g.h}`];
+  const g2 = {
+    ...g, h: g.a, a: g.h, hr: g.ar, ar: g.hr, n: 0,
+    rd: g.rd !== undefined && g.rd !== null ? -g.rd : undefined,
+  };
+  const k2 = k ? { [`${g.w}-${g.h}-${g.a}`]: { ha: k.aa, aa: k.ha } } : {};
+  const p2 = predictHome(model, features(g2, teams, k2));
+  return p2 === null ? p1 : (p1 + (1 - p2)) / 2;
+}
+
+/** Name einer Woche: 1-18 Hauptrunde, 19-22 Playoffs (Nummerierung nflverse). */
+const RUNDE = { 19: "Wildcard", 20: "Divisional", 21: "Conference", 22: "Super Bowl" };
+const RUNDE_KURZ = { 19: "WC", 20: "DIV", 21: "CONF", 22: "SB" };
+const wocheName = (w) => RUNDE[w] || `Woche ${w}`;
+
+/**
  * Zeitzone je Stadion, relativ zur Ostkueste (ET = 0, CT = -1, MT = -2, PT = -3).
  * Uebernommen aus der alten Fassung. Arizona steht ganzjaehrig auf MT.
  */
@@ -353,7 +378,7 @@ function Kopf({ generated, ki, woche }) {
           {woche && (
             <span style={{ padding: "3px 8px", borderRadius: 4, background: C.surface2, color: C.text,
                            fontFamily: FONT.head, fontSize: 13, fontWeight: 700, letterSpacing: "0.08em" }}>
-              WOCHE {woche}
+              {wocheName(woche).toUpperCase()}
             </span>
           )}
           <span style={{ padding: "4px 8px", borderRadius: 4, border: `1px solid ${C.line}` }}>
@@ -384,7 +409,7 @@ function Wochenvorschau({ data, model, ki, woche }) {
     const mit = offen.map((g) => {
       const key = `${g.w}-${g.a}-${g.h}`;
       const pk = data.picks[key];
-      const pHome = predictHome(model, features(g, data.teams, data.kiadj));
+      const pHome = predictGame(model, g, data.teams, data.kiadj);
       const modellTipp = pk ? pk.pick : pHome === null ? null : pHome >= 0.5 ? g.h : g.a;
       const mh = marketHome(g);
       const marktTipp = mh === null ? null : mh >= 0.5 ? g.h : g.a;
@@ -426,8 +451,16 @@ function Wochenvorschau({ data, model, ki, woche }) {
         fontFamily: FONT.head, fontSize: 18, fontWeight: 800, fontStyle: "italic",
         letterSpacing: "0.04em", textTransform: "uppercase", color: C.text, marginBottom: 10,
       }}>
-        Woche {woche} <span style={{ color: C.gold }}>&middot; Vorschau</span>
+        {wocheName(woche)} <span style={{ color: C.gold }}>&middot; Vorschau</span>
       </div>
+      {woche === 18 && (
+        <div style={{ margin: "0 0 12px", padding: "9px 11px", borderRadius: 8, background: `${C.red}14`,
+                      border: `1px solid ${C.red}44`, fontFamily: FONT.body, fontSize: 12, color: C.text2, lineHeight: 1.55 }}>
+          <b style={{ color: C.text }}>Letzte Saisonwoche.</b> Teams, die schon fest in den Playoffs stehen,
+          schonen ihre Stammspieler &ndash; davon weiß unser Modell nichts. 2010&ndash;2025 traf der Markt in
+          dieser Woche 72 %, Elo nur 66 %. Hier zählt die Quote noch mehr als sonst; der Früh-Schein pausiert.
+        </div>
+      )}
       <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         {kachel(punkte.anzahl, "offene Spiele")}
         {kachel(punkte.gegen.length, "Modell dagegen", punkte.gegen.length ? C.red : C.text)}
@@ -505,7 +538,7 @@ function WochenWahl({ wochen, woche, setWoche, rand = "16px 16px 6px" }) {
         return (
           <button
             key={w}
-            aria-label={`Woche ${w}`}
+            aria-label={wocheName(w)}
             onClick={() => setWoche(w)}
             style={{
               flex: "0 0 auto", minWidth: 44, height: 44, borderRadius: 8, cursor: "pointer",
@@ -515,8 +548,8 @@ function WochenWahl({ wochen, woche, setWoche, rand = "16px 16px 6px" }) {
               fontFamily: FONT.head, fontWeight: 700, lineHeight: 1,
             }}
           >
-            <div style={{ fontSize: 9, letterSpacing: "0.1em", opacity: 0.8 }}>WO</div>
-            <div style={{ fontSize: 18 }}>{w}</div>
+            <div style={{ fontSize: 9, letterSpacing: "0.1em", opacity: 0.8 }}>{RUNDE_KURZ[w] ? "PO" : "WO"}</div>
+            <div style={{ fontSize: RUNDE_KURZ[w] ? 13 : 18 }}>{RUNDE_KURZ[w] || w}</div>
           </button>
         );
       })}
@@ -791,7 +824,7 @@ function SpielplanTab({ data, model, ki }) {
         }}>
           {[["Modell", bilanz.m, bilanz.m >= bilanz.v ? C.gold : C.text2], ["Vegas", bilanz.v, C.text2]].map(([t, k, f], i) => (
             <div key={t} style={{ flex: 1, padding: "10px 14px", background: i ? C.surface : C.surface2 }}>
-              <div style={{ fontSize: 11, letterSpacing: "0.1em", color: C.muted, fontWeight: 600 }}>{t} &middot; Woche {woche}</div>
+              <div style={{ fontSize: 11, letterSpacing: "0.1em", color: C.muted, fontWeight: 600 }}>{t} &middot; {wocheName(woche)}</div>
               <div style={{ fontSize: 30, fontWeight: 800, color: f, lineHeight: 1.1 }}>{k}<span style={{ fontSize: 16, color: C.muted3 }}>/{bilanz.n}</span></div>
             </div>
           ))}
@@ -820,7 +853,7 @@ function SpielplanTab({ data, model, ki }) {
                   key={key}
                   game={g}
                   pick={data.picks[key]}
-                  pModel={predictHome(model, features(g, data.teams, data.kiadj))}
+                  pModel={predictGame(model, g, data.teams, data.kiadj)}
                   pMarkt={marketHome(g)}
                 />
               );
@@ -944,7 +977,7 @@ function useLiveSpiele(aktiv, data, model) {
       // Prognose: die Quote, wenn es eine gibt - sie ist vor dem Anpfiff die
       // genauere Zahl. Sonst das Modell.
       const pm = g.mh && g.ma ? marketHome(g) : null;
-      const p = pm !== null ? pm : predictHome(model, features(g, data.teams, {}));
+      const p = pm !== null ? pm : predictGame(model, g, data.teams, {});
       return p === null ? 0.5 : Math.min(0.97, Math.max(0.03, p));
     };
 
@@ -1361,7 +1394,7 @@ function LiveTab({ data, model }) {
       .map((g) => {
         const pk = data.picks[`${g.w}-${g.a}-${g.h}`];
         const pH = pk ? (pk.pick === g.h ? pk.p : 1 - pk.p)
-          : predictHome(model, features(g, data.teams, {}));
+          : predictGame(model, g, data.teams, {});
         return { h: g.h, a: g.a, ko: anstoss(g), pre: false, p: pH };
       })
       .filter((k) => k.ko > jetzt);
@@ -1469,7 +1502,7 @@ function Wochenschein({ schein }) {
         }}>
           <span style={{ fontFamily: FONT.head, fontWeight: 800, fontStyle: "italic", fontSize: 19,
                          letterSpacing: "0.04em", textTransform: "uppercase", color: C.text }}>
-            Woche {schein.woche}
+            {wocheName(schein.woche)}
           </span>
           <span style={{ fontFamily: FONT.mono, fontSize: 10, color: C.muted }}>
             {schein.tipps.length} Einzelwetten &middot; {schein.einsatz_summe} von {schein.regeln.bank} Einheiten im Einsatz
@@ -1651,7 +1684,7 @@ function TippscheinTab({ data, model }) {
       .map((g) => {
         const key = `${g.w}-${g.a}-${g.h}`;
         const pick = data.picks[key];
-        const pHome = predictHome(model, features(g, data.teams, data.kiadj));
+        const pHome = predictGame(model, g, data.teams, data.kiadj);
         const tipp = pick ? pick.pick : pHome === null ? null : pHome >= 0.5 ? g.h : g.a;
         const p = pick ? pick.p : pHome === null ? null : Math.max(pHome, 1 - pHome);
         const quote = tipp === g.h ? g.mh : tipp === g.a ? g.ma : null;
@@ -1693,7 +1726,7 @@ function TippscheinTab({ data, model }) {
   return (
     <div style={{ padding: "14px 16px 40px" }}>
       <Abschnitt titel="Früh-Schein"
-                 hinweis="Testlauf seit November 2026. Wo unser Modell 1 bis 6 Tage vor Anpfiff mindestens 5 Punkte über der Quote liegt (Quote ab 1,30), wird der Tipp mit der Quote dieses Moments eingefroren. In den Wochen 1 bis 8 bewegte sich der Markt danach im Schnitt 1,5 Punkte auf das Modell zu - ob das hält, zeigt diese Messung. Kein belegter Vorteil, keine Empfehlung.">
+                 hinweis="Testlauf seit November 2026. Wo unser Modell 1 bis 6 Tage vor Anpfiff mindestens 5 Punkte über der Quote liegt (Quote ab 1,30), wird der Tipp mit der Quote dieses Moments eingefroren. In den Wochen 1 bis 8 bewegte sich der Markt danach im Schnitt 1,5 Punkte auf das Modell zu - ob das hält, zeigt diese Messung. In der letzten Saisonwoche pausiert er: Dort schonen Teams Stammspieler, und das Modell weiß davon nichts. Keine Empfehlung.">
         <FruehSchein frueh={data.frueh} schein={data.schein} />
       </Abschnitt>
 
@@ -1703,7 +1736,7 @@ function TippscheinTab({ data, model }) {
                   setWoche={(w) => { setWoche(w); setGewaehlt(new Set()); }} />
 
       <p style={{ fontFamily: FONT.mono, fontSize: 10, color: C.muted3, margin: "0 0 12px", lineHeight: 1.7 }}>
-        Woche {woche} &middot; {legs.length} offene Spiele, davon {positive} mit positivem
+        {wocheName(woche)} &middot; {legs.length} offene Spiele, davon {positive} mit positivem
         Erwartungswert. Der Erwartungswert je Tipp ist
         Wahrscheinlichkeit mal Quote minus eins. Ein Spiel mit 80 % bei Quote 1,12 hat
         einen EV von &minus;0,10 &ndash; hohe Trefferchance, trotzdem ein Verlustgeschaeft.
@@ -2089,7 +2122,7 @@ function MatchupTab({ data, model, ki }) {
   const key = `${g.w}-${g.a}-${g.h}`;
   const an = data.analysis[key];
   const pick = data.picks[key];
-  const pModelHome = predictHome(model, features(g, data.teams, data.kiadj));
+  const pModelHome = predictGame(model, g, data.teams, data.kiadj);
   const pMarktHome = marketHome(g);
   const ta = data.teams[g.a], th = data.teams[g.h];
   const zeigtHeim = pick ? pick.pick === g.h : (pModelHome ?? 0.5) >= 0.5;
@@ -2862,7 +2895,7 @@ function VegasDuellTab({ data }) {
 
       {data.frueh && (
         <Abschnitt titel="Früh-Messung"
-                   hinweis="Modell und Quote werden 1 bis 6 Tage vor Anpfiff eingefroren. Gemessen wird, ob sich der Markt bis zum Anpfiff auf die Seite bewegt, die das Modell höher sah. Positive Bewegung heißt: das Modell wusste etwas, bevor es eingepreist war. Ab etwa 100 Spielen und t über 2 belastbar.">
+                   hinweis="Modell und Quote werden 1 bis 6 Tage vor Anpfiff eingefroren. Gemessen wird, ob sich der Markt bis zum Anpfiff auf die Seite bewegt, die das Modell höher sah. Positive Bewegung heißt: das Modell wusste etwas, bevor es eingepreist war. Ab etwa 100 Spielen und t über 2 belastbar. Die letzte Saisonwoche zählt nicht mit (vorab festgelegt, wegen geschonter Stammspieler).">
           <FruehMessung frueh={data.frueh} />
         </Abschnitt>
       )}

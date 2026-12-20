@@ -38,6 +38,11 @@ def pipeline_rechner():
     ns = {"math": math}
     exec(re.search(r"^TZ = \{.*?\}\n", src, re.S | re.M).group(0), ns)
     exec(re.search(r"^def predict_game\(.*?(?=^def )", src, re.S | re.M).group(0), ns)
+    # seit Dez. 2026: predict_game() mittelt auf neutralem Platz zwei Rechnungen
+    # von _predict_seite()
+    m = re.search(r"^def _predict_seite\(.*?(?=^def |\Z)", src, re.S | re.M)
+    if m:
+        exec(m.group(0), ns)
     return ns["predict_game"]
 
 
@@ -45,13 +50,14 @@ def frontend_modul():
     jsx = open(os.path.join(SRC, "nfl-predictor.jsx"), encoding="utf-8").read()
     teile = []
     for muster in [r"const sigmoid = .*?;\n", r"function predictHome\(.*?\n}\n",
+                   r"function predictGame\(.*?\n}\n",
                    r"const ZEITZONE = \{.*?\};\n", r"function features\(.*?\n}\n"]:
         m = re.search(muster, jsx, re.S)
         if not m:
             sys.exit(f"Im Frontend nicht gefunden: {muster}")
         teile.append(m.group(0))
     pfad = os.path.join(HIER, "_rechnung.cjs")
-    open(pfad, "w", encoding="utf-8").write("\n".join(teile) + "\nmodule.exports={predictHome,features};\n")
+    open(pfad, "w", encoding="utf-8").write("\n".join(teile) + "\nmodule.exports={predictHome,predictGame,features};\n")
     return pfad
 
 
@@ -74,14 +80,15 @@ def main():
                     "qb_new": random.choice([0, 0, 1]), "mr": random.uniform(-1.2, 1.2)}
         teams = {h: team(), a: team()}
         g = {"h": h, "a": a, "w": 3, "hr": random.choice([4, 6, 7, 8, 10, 13, 14]),
-             "ar": random.choice([4, 6, 7, 8, 10, 13, 14]), "t": random.choice(["13:00", "16:25", "20:20", ""])}
+             "ar": random.choice([4, 6, 7, 8, 10, 13, 14]), "t": random.choice(["13:00", "16:25", "20:20", ""]),
+             "n": random.choice([0, 0, 0, 1])}   # jedes vierte auf neutralem Platz
         faelle.append({"g": g, "teams": teams, "py": predict_game(g, teams, modell)})
     daten = os.path.join(HIER, "_faelle.json")
     json.dump({"model": modell, "faelle": faelle}, open(daten, "w"))
     modul = frontend_modul()
-    js = ("const {predictHome,features}=require(process.argv[1]);"
+    js = ("const {predictHome,predictGame,features}=require(process.argv[1]);"
           "const {model,faelle}=require(process.argv[2]);let m=0,schlimm=null;"
-          "for(const f of faelle){const d=Math.abs(predictHome(model,features(f.g,f.teams,{}))-f.py);"
+          "for(const f of faelle){const d=Math.abs(predictGame(model,f.g,f.teams,{})-f.py);"
           "if(d>m){m=d;schlimm=f.g;}}console.log(JSON.stringify({m,schlimm}));")
     aus = subprocess.run(["node", "-e", js, modul, daten], capture_output=True, text=True)
     os.remove(daten)

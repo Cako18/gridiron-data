@@ -94,7 +94,9 @@ def baue_merkmale():
                     elo[t] += REG * (START - elo[t])
             cur = r["season"]
         h, a = r["home_team"], r["away_team"]
-        d = elo[h] + HOME_ADV - elo[a]
+        # neutraler Platz (Super Bowl, Auslandsspiele): kein Heimvorteil - wie
+        # compute_elo() in update_data.py seit Dezember 2026
+        d = elo[h] + (0 if str(r.get("location", "")).lower() == "neutral" else HOME_ADV) - elo[a]
         ed.append(d)
         p = 1 / (1 + 10 ** (-d / 400))
         hs, as_ = r["home_score"], r["away_score"]
