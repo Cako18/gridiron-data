@@ -46,7 +46,7 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 - Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 52.4 % · Titel 30.5 %
 - Bears: Ø 13.1 Siege · Playoffs 100 % · Division 62 % · Super Bowl 13.3 % · Titel 5.6 %
 - Lions: Ø 12.6 Siege · Playoffs 100 % · Division 38 % · Super Bowl 9.3 % · Titel 3.7 %
-- Broncos: Ø 12.5 Siege · Playoffs 100 % · Division 90 % · Super Bowl 13.8 % · Titel 6.2 %
+- Broncos: Ø 12.5 Siege · Playoffs 100 % · Division 90 % · Super Bowl 13.7 % · Titel 6.1 %
 - Jaguars: Ø 12.2 Siege · Playoffs 100 % · Division 100 % · Super Bowl 16.8 % · Titel 8.0 %
 - Bengals: Ø 11.5 Siege · Playoffs 99 % · Division 87 % · Super Bowl 8.8 % · Titel 4.0 %
 - Seahawks: Ø 11.3 Siege · Playoffs 91 % · Division 0 % · Super Bowl 15.3 % · Titel 7.7 %
