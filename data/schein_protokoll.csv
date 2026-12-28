@@ -202,7 +202,6 @@ woche,key,art,pick,p,quote,ev,einsatz,locked,p_markt,status
 15,15-NYJ-ARI,vergleich,NYJ,,1.45,,1.00,2026-12-20T20:08+00:00,,fix
 15,15-SEA-PHI,vergleich,SEA,,1.14,,1.00,2026-12-19T11:57+00:00,,offen
 15,15-SF-LAC,vergleich,SF,,1.18,,1.00,2026-12-17T19:45+00:00,,offen
-16,16-NYG-DET,schein,DET,0.7592,1.35,0.0250,2.00,2026-12-27T20:43+00:00,0.7134,offen
 16,16-TEN-LV,schein,LV,0.6248,1.68,0.0497,2.00,2026-12-27T20:43+00:00,0.5725,fix
 16,16-ARI-NO,vergleich,NO,,1.28,,1.00,2026-12-27T16:10+00:00,,fix
 16,16-BUF-DEN,vergleich,BUF,,1.56,,1.00,2026-12-25T13:38+00:00,,offen
@@ -215,7 +214,7 @@ woche,key,art,pick,p,quote,ev,einsatz,locked,p_markt,status
 16,16-LA-SEA,vergleich,SEA,,1.50,,1.00,2026-12-25T13:38+00:00,,offen
 16,16-LAC-MIA,vergleich,LAC,,1.43,,1.00,2026-12-27T16:10+00:00,,fix
 16,16-NE-NYJ,vergleich,NYJ,,1.75,,1.00,2026-12-27T16:10+00:00,,fix
-16,16-NYG-DET,vergleich,DET,,1.35,,1.00,2026-12-27T20:43+00:00,,offen
+16,16-NYG-DET,vergleich,DET,,1.31,,1.00,2026-12-28T09:52+00:00,,offen
 16,16-SF-KC,vergleich,SF,,1.74,,1.00,2026-12-27T20:43+00:00,,fix
 16,16-TB-ATL,vergleich,TB,,1.55,,1.00,2026-12-27T16:10+00:00,,fix
 16,16-TEN-LV,vergleich,LV,,1.63,,1.00,2026-12-27T18:53+00:00,,fix
