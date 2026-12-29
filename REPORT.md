@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2026-12-28 · Saison 2026 · Modell trainiert auf 4235 Spielen (2026-12-28)
+Stand: 2026-12-29 · Saison 2026 · Modell trainiert auf 4235 Spielen (2026-12-29)
 
 ## Woche 16 – Picks
 
@@ -33,14 +33,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 51.8 % · Titel 32.3 %
+- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 51.8 % · Titel 32.2 %
 - 49ers: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 41.5 % · Titel 20.5 %
-- Bears: Ø 13.1 Siege · Playoffs 100 % · Division 66 % · Super Bowl 14.5 % · Titel 6.0 %
-- Lions: Ø 12.6 Siege · Playoffs 100 % · Division 34 % · Super Bowl 11.4 % · Titel 4.4 %
-- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 18.6 % · Titel 9.5 %
-- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 78 % · Super Bowl 12.6 % · Titel 5.9 %
-- Bengals: Ø 11.6 Siege · Playoffs 100 % · Division 96 % · Super Bowl 8.6 % · Titel 3.8 %
+- Bears: Ø 13.1 Siege · Playoffs 100 % · Division 67 % · Super Bowl 14.4 % · Titel 5.9 %
+- Lions: Ø 12.6 Siege · Playoffs 100 % · Division 33 % · Super Bowl 11.4 % · Titel 4.4 %
+- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 18.5 % · Titel 9.5 %
+- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 78 % · Super Bowl 12.7 % · Titel 6.0 %
 - Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 22 % · Super Bowl 7.4 % · Titel 3.5 %
+- Bengals: Ø 11.5 Siege · Playoffs 100 % · Division 96 % · Super Bowl 8.5 % · Titel 3.8 %
 
 ## Vegas-Duell
 
