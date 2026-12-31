@@ -5,7 +5,7 @@ Stand: 2026-12-31 · Saison 2026 · Modell trainiert auf 4236 Spielen (2026-12-3
 ## Woche 17 – Picks
 
 **2026-12-31**
-- Bengals über Ravens – 75 % **[BANK]** · KI • 75 %
+- Bengals über Ravens – 75 % **[BANK]** · KI ▲ 77 %
 **2027-01-02**
 - Jaguars über Commanders – 77 % **[BANK]** · KI ▲ 78 %
 - Chiefs über Chargers – 73 % **[BANK]** · KI • 73 %
@@ -53,12 +53,12 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 - Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 54.7 % · Titel 32.4 %
 - 49ers: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 43.3 % · Titel 22.9 %
-- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 68 % · Super Bowl 16.1 % · Titel 7.4 %
+- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 68 % · Super Bowl 16.1 % · Titel 7.5 %
 - Lions: Ø 12.8 Siege · Playoffs 100 % · Division 32 % · Super Bowl 13.1 % · Titel 5.7 %
-- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 17.6 % · Titel 8.3 %
-- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 76 % · Super Bowl 11.2 % · Titel 4.6 %
+- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 17.7 % · Titel 8.3 %
+- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 75 % · Super Bowl 11.2 % · Titel 4.6 %
 - Bengals: Ø 11.6 Siege · Playoffs 99 % · Division 96 % · Super Bowl 5.7 % · Titel 2.2 %
-- Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 24 % · Super Bowl 7.6 % · Titel 3.2 %
+- Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 25 % · Super Bowl 7.6 % · Titel 3.3 %
 
 ## Vegas-Duell
 
