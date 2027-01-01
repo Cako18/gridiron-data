@@ -14,7 +14,7 @@ Stand: 2027-01-01 · Saison 2026 · Modell trainiert auf 4237 Spielen (2027-01-0
 - Cowboys über Giants – 66 % · KI ▲ 69 %
 - Bills über Dolphins – 94 % **[BANK]** · KI ▲ 95 %
 - Vikings über Jets – 62 % · KI ▲ 64 %
-- Rams über Buccaneers – 57 % **[MÜNZWURF]** · KI • 57 %
+- Rams über Buccaneers – 58 % **[MÜNZWURF]** · KI • 58 %
 - Steelers über Titans – 66 % · KI ▼ 63 %
 - Raiders über Cardinals – 57 % **[MÜNZWURF]** · KI • 57 %
 - Bears über Lions – 58 % **[MÜNZWURF]** · KI • 58 %
@@ -45,13 +45,13 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 57.4 % · Titel 34.2 %
+- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 57.5 % · Titel 34.3 %
 - 49ers: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 42.9 % · Titel 23.6 %
-- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 67 % · Super Bowl 15.8 % · Titel 6.9 %
+- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 67 % · Super Bowl 15.7 % · Titel 6.9 %
 - Lions: Ø 12.8 Siege · Playoffs 100 % · Division 33 % · Super Bowl 13.4 % · Titel 5.8 %
-- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 12.3 % · Titel 5.2 %
+- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 12.2 % · Titel 5.2 %
 - Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 77 % · Super Bowl 12.3 % · Titel 5.1 %
-- Bengals: Ø 11.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 9.2 % · Titel 3.6 %
+- Bengals: Ø 11.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 9.2 % · Titel 3.5 %
 - Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 23 % · Super Bowl 4.9 % · Titel 1.7 %
 
 ## Vegas-Duell
