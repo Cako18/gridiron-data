@@ -1,6 +1,6 @@
 # Gridiron Wochenreport
 
-Stand: 2027-01-01 · Saison 2026 · Modell trainiert auf 4237 Spielen (2027-01-01)
+Stand: 2027-01-02 · Saison 2026 · Modell trainiert auf 4237 Spielen (2027-01-02)
 
 ## Woche 17 – Picks
 
@@ -8,31 +8,31 @@ Stand: 2027-01-01 · Saison 2026 · Modell trainiert auf 4237 Spielen (2027-01-0
 - Jaguars über Commanders – 77 % **[BANK]** · KI ▲ 78 %
 - Chiefs über Chargers – 71 % **[BANK]** · KI • 71 %
 **2027-01-03**
-- Saints über Falcons – 54 % **[MÜNZWURF]** · KI • 54 %
-- Seahawks über Panthers – 65 % · KI • 65 %
-- Browns über Colts – 65 % · KI • 65 %
-- Cowboys über Giants – 66 % · KI ▲ 69 %
-- Bills über Dolphins – 94 % **[BANK]** · KI ▲ 95 %
-- Vikings über Jets – 62 % · KI ▲ 64 %
-- Rams über Buccaneers – 58 % **[MÜNZWURF]** · KI • 58 %
-- Steelers über Titans – 66 % · KI ▼ 63 %
-- Raiders über Cardinals – 57 % **[MÜNZWURF]** · KI • 57 %
-- Bears über Lions – 58 % **[MÜNZWURF]** · KI • 58 %
+- Saints über Falcons – 56 % **[MÜNZWURF]** · KI • 56 %
+- Seahawks über Panthers – 59 % · KI • 59 %
+- Browns über Colts – 62 % · KI • 62 %
+- Cowboys über Giants – 74 % **[BANK]** · KI ▲ 77 %
+- Bills über Dolphins – 93 % **[BANK]** · KI ▲ 94 %
+- Vikings über Jets – 62 % · KI ▲ 63 %
+- Rams über Buccaneers – 58 % · KI • 58 %
+- Steelers über Titans – 63 % · KI ▼ 60 %
+- Raiders über Cardinals – 60 % · KI • 60 %
+- Bears über Lions – 61 % · KI • 61 %
 - 49ers über Eagles – 90 % **[BANK]** · KI • 90 %
-- Broncos über Patriots – 56 % **[MÜNZWURF]** · KI • 56 %
+- Broncos über Patriots – 76 % **[BANK]** · KI • 76 %
 **2027-01-04**
 - Packers über Texans – 59 % · KI ▼ 55 %
 
-4 BANK-Picks (gemessen 76,9 %) · 5 Münzwürfe (59,2 %) · 0 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
+6 BANK-Picks (gemessen 76,9 %) · 1 Münzwürfe (59,2 %) · 0 gegen den Markt (Modell dort nur 42,7 % - im Zweifel dem Markt folgen)
 
 ## Elo-Bewegungen (letzte 7 Tage)
 
 - ▲ Jets: +51 (jetzt 1452)
 - ▼ Patriots: -51 (jetzt 1528)
-- ▼ Vikings: -35 (jetzt 1571)
-- ▲ Commanders: +35 (jetzt 1487)
 - ▼ 49ers: -33 (jetzt 1687)
 - ▲ Chiefs: +33 (jetzt 1606)
+- ▼ Falcons: -30 (jetzt 1357)
+- ▲ Buccaneers: +30 (jetzt 1451)
 
 ## Wochenauswertung – Woche 17
 
@@ -45,14 +45,14 @@ Aussagekraft: Einzelne Spieltage schwanken stark – zehn Spiele sagen wenig, di
 
 ## Saisonprojektion (10.000 Simulationen)
 
-- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 57.5 % · Titel 34.3 %
-- 49ers: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 42.9 % · Titel 23.6 %
-- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 67 % · Super Bowl 15.7 % · Titel 6.9 %
-- Lions: Ø 12.8 Siege · Playoffs 100 % · Division 33 % · Super Bowl 13.4 % · Titel 5.8 %
-- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 12.2 % · Titel 5.2 %
-- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 77 % · Super Bowl 12.3 % · Titel 5.1 %
-- Bengals: Ø 11.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 9.2 % · Titel 3.5 %
-- Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 23 % · Super Bowl 4.9 % · Titel 1.7 %
+- Bills: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 52.3 % · Titel 33.0 %
+- 49ers: Ø 14.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 39.7 % · Titel 19.9 %
+- Bears: Ø 13.2 Siege · Playoffs 100 % · Division 67 % · Super Bowl 17.1 % · Titel 7.0 %
+- Lions: Ø 12.7 Siege · Playoffs 100 % · Division 33 % · Super Bowl 11.7 % · Titel 4.4 %
+- Jaguars: Ø 12.5 Siege · Playoffs 100 % · Division 100 % · Super Bowl 16.8 % · Titel 8.5 %
+- Broncos: Ø 12.4 Siege · Playoffs 100 % · Division 74 % · Super Bowl 12.4 % · Titel 5.8 %
+- Bengals: Ø 11.8 Siege · Playoffs 100 % · Division 100 % · Super Bowl 11.4 % · Titel 5.4 %
+- Chiefs: Ø 11.6 Siege · Playoffs 100 % · Division 26 % · Super Bowl 5.8 % · Titel 2.5 %
 
 ## Vegas-Duell
 
